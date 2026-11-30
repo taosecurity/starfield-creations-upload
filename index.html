@@ -6,36 +6,6 @@
 <title>Uploading a Mod to Starfield Creations: A Worked Example</title>
 <meta name="description" content="A step-by-step record of uploading a finished Starfield plugin to Bethesda Creations for PC, Xbox and PlayStation, with every screen from the Creation Kit and Bethesda.net.">
 <style>
-/* ==========================================================================================
-   house style: house.css (2026-11-29)
-   Taken from the Development Hub's style, with one change chosen on 2026-11-29: the menu is
-   240px wide (the hub had 220px). The group label comes from the PMT Guide (".rail .grp").
-   The rules that go with it are in the style guide beside this file (STYLE-GUIDE.md).
-   Keep every comment in this file free of private names, paths and commit hashes: the blocks
-   below are copied, comments and all, into public pages.
-
-   Every site is one self-contained page: copy the blocks a page needs into its <style>; never
-   link to this file. Each block below says which class names and ids the page must use.
-
-   Blocks, in order:
-     1. Theme variables (light, dark by system setting, dark by data-theme)
-     2. Base (box sizing, body text, links, headings, [hidden])
-     3. Layout and menu (.layout, nav.toc, links, edges, lit link, focus, hover, group labels)
-     4. Header (header#top, .eyebrow, h1, .lede, .byline)
-     5. Panels (section.cat, plus tints for tables and code inside panels, plus .card)
-     6. What's new (section.cat.news)
-     7. Footer
-     8. Narrow screens (the menu becomes a row of chips)
-     9. Smooth scrolling (only when the reader allows motion)
-   ========================================================================================== */
-
-
-/* ---- 1. Theme variables ------------------------------------------------------------------
-   Names used by every block below. Light is the default; dark follows the system setting
-   unless the page sets data-theme="light", and data-theme="dark" forces dark.
-   --h is not set here: each panel, card and menu link sets its own hue, e.g. style="--h: 215".
-   --tint-th-* (table heads and code inside panels) is from the worked-example template that
-   Load Order Facts and Scene Hunt share; the hub has no tables, so it has no --tint-th-*. */
 :root {
   --bg: #f5f6f8; --surface: #ffffff; --panel2: #edf0f5; --fg: #1b2130; --muted: #5b6476; --line: #dce0e8; --accent: #2f56c9;
   --side: #141925; --side-text: #c9cfdb; --side-muted: #7f889b; --side-hover: #232a3a;
@@ -52,10 +22,6 @@
   --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark }
 
 
-/* ---- 2. Base ------------------------------------------------------------------------------
-   Body text is 15px with a line height of 1.6. There are no width caps on text.
-   [hidden] must win over "header, section { display: grid }" below, or sections that a search
-   hides stay on screen (the reference lists found this; keep it on any page that filters). */
 * { box-sizing: border-box; }
 html { background: var(--bg); }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body); }
@@ -68,26 +34,6 @@ p { margin: 0; }
 li::marker { color: var(--muted); }
 
 
-/* ---- 3. Layout and menu --------------------------------------------------------------------
-   Markup:
-     <div class="layout">
-       <nav class="toc" aria-label="Sections"><ul>
-         <li><a class="sec" href="#top">Top</a></li>
-         <li class="gap"><a class="sec edge" style="--h: 25" href="#news">What's new</a></li>
-         <li class="grp">Group label</li>
-         <li><a class="sec edge" style="--h: 215" href="#some-id">Section name <span>12</span></a></li>
-         <li><a class="sub edge" style="--h: 215" href="#a-card">An indented link</a></li>
-       </ul></nav>
-       <main> header#top, sections, footer </main>
-     </div>
-   - .edge gives a link its 4px muted edge in the hue --h; give every link but Top an edge (as the hub does).
-   - .active is set by spy.js on the link of the section in view (with aria-current="location").
-   - li.gap adds space above a link; li.grp is a group label (small, muted, uppercase, as in the PMT Guide).
-   - <span> inside a link is a right-aligned count in mono; a.sub is an indented link.
-   - main keeps the 100rem maximum the pages already have.
-   - scroll-margin-top 16px: a page with a sticky search bar raises it on its sections (the
-     reference lists use 76px) and then sets data-spy-line on the menu larger than every
-     scroll-margin-top the page has, the narrow-screen ones included. */
 .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; align-items: start; }
 .toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--side); color: var(--side-text);
   padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 12px; }
@@ -103,29 +49,18 @@ li::marker { color: var(--muted); }
 .toc a.active { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
 .toc a.active:hover { background: rgba(255,255,255,.18); }
 .toc a.edge { box-shadow: inset 4px 0 0 hsl(var(--h) 30% 32%); }
-/* after .active, so focus always shows on the lit link too; light blue in both themes, since the menu is dark in both */
 .toc a:focus-visible { outline: 2px solid #8ea6ff; outline-offset: 1px; }
 main { max-width: 100rem; display: grid; gap: 28px; min-width: 0;
   padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 header, section { display: grid; gap: 12px; min-width: 0; scroll-margin-top: 16px; }
 
 
-/* ---- 4. Header -----------------------------------------------------------------------------
-   Markup: <header id="top"> <p class="eyebrow">build line</p> <h1>Title</h1> <p class="lede">...</p>
-   <p class="byline">By ...</p> <p class="byline">hub line</p> (stat tiles stay as the page has them) </header> */
 header p { color: var(--muted); }
 .eyebrow { font: 12.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .02em; }
 .lede { font-size: 16px; }
 .byline { font-size: 14px; }
 
 
-/* ---- 5. Panels -----------------------------------------------------------------------------
-   Explainer sections only (data tables keep their plain frames, user 2026-11-29).
-   Markup: <section id="..." class="cat" style="--h: 215"> <h2>Heading</h2> ... </section>
-   The panel's hue must match its menu link's --h. Lists inside a panel get the house spacing.
-   The table and code lines are the worked-example template's tints, for small
-   tables and code inside an explainer panel; leave them out if a page has neither.
-   .card: a tile inside a panel with a 5px top stripe in the panel's hue (the hub's cards). */
 section.cat { background: hsl(var(--h) var(--tint-s) var(--tint-l)); border: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l));
   border-radius: 14px; padding: 16px 18px 18px; }
 section.cat > h2 { font-size: 21px; padding-bottom: 6px; border-bottom: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
@@ -138,27 +73,12 @@ section.cat pre code { background: none; }
   border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
 
 
-/* ---- 6. What's new -------------------------------------------------------------------------
-   Right after the header (after the stat tiles where a page has them). A warm panel, hue 25,
-   with the heading inside it; items newest first, each starting with a bold date.
-   Markup: <section id="news" class="cat news" style="--h: 25"> <h2>What's new</h2>
-     <ul> <li><strong>2026-11-29.</strong> A full sentence about the change.</li> ... </ul> </section>
-   Needs block 5. The id is the page's own (the hub uses "whats-new", the reference lists "news").
-   .news sets hue 25 even if the inline style is left out. */
 section.news { --h: 25; }
 
 
-/* ---- 7. Footer -----------------------------------------------------------------------------
-   Centered, 12px, muted, with a top border; three <p> lines:
-   who made the page (with the YouTube link), the unofficial-page and trademark sentence, and the
-   link to the page's source repo. The exact wording is in the style guide. */
 footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
 
 
-/* ---- 8. Narrow screens ---------------------------------------------------------------------
-   At 860px and below the menu leaves the side and becomes a wrapping row of chips above the page
-   (the hub's breakpoint, the same as the reference lists'). Group labels become a full-width line
-   that starts a new row of chips. The 28px phone title is the sister sites'. */
 @media (max-width: 860px) {
   .layout { display: block; }
   .toc { position: static; height: auto; padding: 14px 16px; }
@@ -171,7 +91,6 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
 }
 
 
-/* ---- 9. Smooth scrolling -------------------------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 
@@ -191,6 +110,9 @@ ol.flow li { position: relative; background: var(--surface); border: 1px solid v
 ol.flow li b { display: block; font-size: 14px; margin-bottom: 4px; }
 ol.flow li span { color: var(--muted); }
 ol.flow li:not(:last-child)::after { content: "\2192"; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 16px; }
+figure.flowfig { margin: 14px 0; }
+@media (max-width: 860px) { ol.flow { grid-template-columns: 1fr; gap: 22px; }
+  ol.flow li:not(:last-child)::after { content: "\2193"; right: auto; left: 50%; top: auto; bottom: -21px; transform: translateX(-50%); } }
 
 </style>
 </head>
@@ -250,7 +172,7 @@ Publish button are all on the Creation's web page.</li>
 gallery images of up to <strong>3840x2160</strong>.</li>
 <li>Publishing took effect at once. The Creations list in the Creation Kit showed PUBLISHED with no review step.</li>
 </ul>
-<figure class="flowfig"><ol class="flow" aria-label="The upload in nine steps"><li><b>1. Build</b><span>You finish the plugin as an ESM and check it.</span></li><li><b>2. Load</b><span>You set it as the active file in the Creation Kit.</span></li><li><b>3. Log in</b><span>You sign in to Bethesda.net from the File menu.</span></li><li><b>4. Upload</b><span>The Creation Kit asks you to pick the ESM.</span></li><li><b>5. Platforms</b><span>You tick PC, Xbox and PlayStation.</span></li><li><b>6. Create</b><span>You give the title, description and categories.</span></li><li><b>7. Content ID</b><span>The upload ends with an unpublished Creation.</span></li><li><b>8. Manage</b><span>On the website you add images, the tagline and the version.</span></li><li><b>9. Publish</b><span>One click makes it live on every platform.</span></li></ol><figcaption>The upload takes nine steps. The first six happen in the Creation Kit, and the last three happen on the Creation's page on Bethesda.net.</figcaption></figure>
+<figure class="flowfig"><ol class="flow" aria-label="The upload in nine steps"><li><b>1. Build</b><span>You finish the plugin as an ESM and check it.</span></li><li><b>2. Load</b><span>You set it as the active file in the Creation Kit.</span></li><li><b>3. Log in</b><span>You sign in to Bethesda.net from the File menu.</span></li><li><b>4. Upload</b><span>The Creation Kit asks you to pick the ESM.</span></li><li><b>5. Platforms</b><span>You tick PC, Xbox and PlayStation.</span></li><li><b>6. Create</b><span>You give the title, description and categories.</span></li><li><b>7. Content ID</b><span>The upload ends with an unpublished Creation.</span></li><li><b>8. Manage</b><span>On the website you add images, the tagline and the version.</span></li><li><b>9. Publish</b><span>One click makes it live on every platform.</span></li></ol><figcaption>The upload takes nine steps. Step 1 happens before you open the Creation Kit, steps 2 to 7 happen in the Creation Kit, and steps 8 and 9 happen on the Creation's page on Bethesda.net. The numbered sections below show the screens of each step in more detail.</figcaption></figure>
 </section>
 
 <section id="before" class="cat" style="--h: 150">
@@ -342,7 +264,7 @@ ID and a link to its page.</p>
 <div class="pair"><figure class="shot"><a href="img/ck-upload-progress.webp" target="_blank" rel="noopener"><img src="img/ck-upload-progress.webp" width="570" height="428" alt="The Bethesda.net Upload Progress window at 100 percent over the Creating new content window."></a><figcaption>The progress window counts up to 100 percent.</figcaption></figure><figure class="shot"><a href="img/ck-upload-complete.webp" target="_blank" rel="noopener"><img src="img/ck-upload-complete.webp" width="538" height="400" alt="The Creation Upload Complete message with a link and the Creation Content ID."></a><figcaption>Save the Content ID. It names your Creation in the Creations Admin list.</figcaption></figure></div>
 <p>The Creations Admin list then showed the new Creation as <strong>UNPUBLISHED</strong>, with all three platforms
 and its web address. It isn't public until you publish it on the website.</p>
-<figure class="shot wide"><a href="img/ck-admin-unpublished.webp" target="_blank" rel="noopener"><img src="img/ck-admin-unpublished.webp" width="1600" height="137" alt="The Creations Admin list with Inventory Rotation Fix, status UNPUBLISHED, platforms PlayStation, PC and Xbox."></a><figcaption>After the upload the Creation exists but is unpublished.</figcaption></figure>
+<figure class="shot"><a href="img/ck-admin-unpublished.webp" target="_blank" rel="noopener"><img src="img/ck-admin-unpublished.webp" width="1600" height="137" alt="The Creations Admin list with Inventory Rotation Fix, status UNPUBLISHED, platforms PlayStation, PC and Xbox."></a><figcaption>After the upload the Creation exists but is unpublished.</figcaption></figure>
 <p>Afterward we checked the plugin in our Data folder. Its SHA-256 hash and date were unchanged, so the Creation
 Kit had packaged the file as it was, without saving it again.</p>
 </section>
@@ -352,7 +274,7 @@ Kit had packaged the file as it was, without saving it again.</p>
 <p>The link opens the Creation's page on Bethesda.net with an UNPUBLISHED banner, Bethesda's placeholder art and
 our description. The description is plain text, but lines that start with a dash came out as a bulleted list. The
 owner sees two extra tabs, <strong>Manage</strong> and <strong>Stats</strong>, marked with a key.</p>
-<figure class="shot wide"><a href="img/web-unpublished.webp" target="_blank" rel="noopener"><img src="img/web-unpublished.webp" width="1600" height="693" alt="The Creation&#x27;s page on Bethesda.net with an UNPUBLISHED banner and placeholder art."></a><figcaption>The page right after the upload, before any images were added.</figcaption></figure>
+<figure class="shot"><a href="img/web-unpublished.webp" target="_blank" rel="noopener"><img src="img/web-unpublished.webp" width="1600" height="693" alt="The Creation&#x27;s page on Bethesda.net with an UNPUBLISHED banner and placeholder art."></a><figcaption>The page right after the upload, before any images were added.</figcaption></figure>
 </section>
 
 <section id="manage" class="cat" style="--h: 175">
@@ -360,7 +282,7 @@ owner sees two extra tabs, <strong>Manage</strong> and <strong>Stats</strong>, m
 <p>The Manage tab is where the rest of the work happens. A bar at the top keeps your changes as a draft and has the
 <strong>Publish</strong> button. Below it are Localization, Basic Info, Platforms, Versions, Media, Dependencies and
 Status.</p>
-<figure class="shot wide"><a href="img/web-publish-bar.webp" target="_blank" rel="noopener"><img src="img/web-publish-bar.webp" width="1600" height="209" alt="The Publish Creation bar with Draft Saved and the Publish button."></a><figcaption>Changes are saved as a draft until you click Publish.</figcaption></figure>
+<figure class="shot"><a href="img/web-publish-bar.webp" target="_blank" rel="noopener"><img src="img/web-publish-bar.webp" width="1600" height="209" alt="The Publish Creation bar with Draft Saved and the Publish button."></a><figcaption>Changes are saved as a draft until you click Publish.</figcaption></figure>
 <ul>
 <li><strong>Basic Info</strong> holds the title, the categories, the <strong>Overview</strong> and the full
 description. The Overview is a tagline of up to 180 characters of plain text, shown in lists, at the top of the page
@@ -415,8 +337,8 @@ our title. The live page shows much more of it, and how much depends on the widt
 <p>When the draft is complete, click <strong>Publish</strong>. Ours went live at once. The bar changed to
 <strong>No changes</strong>, the page showed <strong>PUBLISHED</strong>, and the Creations Admin list in the Creation
 Kit changed from UNPUBLISHED to PUBLISHED. Its Review Status column stayed empty, and we saw no review step.</p>
-<figure class="shot wide"><a href="img/web-no-changes.webp" target="_blank" rel="noopener"><img src="img/web-no-changes.webp" width="1600" height="702" alt="The Manage tab after publishing, with the PUBLISHED badge and a No Changes bar."></a><figcaption>After publishing, the bar says No changes.</figcaption></figure>
-<figure class="shot wide"><a href="img/ck-admin-published.webp" target="_blank" rel="noopener"><img src="img/ck-admin-published.webp" width="1600" height="137" alt="The Creations Admin list with Inventory Rotation Fix now PUBLISHED."></a><figcaption>The Creation Kit's list shows PUBLISHED, with an empty Review Status.</figcaption></figure>
+<figure class="shot"><a href="img/web-no-changes.webp" target="_blank" rel="noopener"><img src="img/web-no-changes.webp" width="1600" height="702" alt="The Manage tab after publishing, with the PUBLISHED badge and a No Changes bar."></a><figcaption>After publishing, the bar says No changes.</figcaption></figure>
+<figure class="shot"><a href="img/ck-admin-published.webp" target="_blank" rel="noopener"><img src="img/ck-admin-published.webp" width="1600" height="137" alt="The Creations Admin list with Inventory Rotation Fix now PUBLISHED."></a><figcaption>The Creation Kit's list shows PUBLISHED, with an empty Review Status.</figcaption></figure>
 </section>
 
 <section id="after" class="cat" style="--h: 175">
@@ -424,13 +346,13 @@ Kit changed from UNPUBLISHED to PUBLISHED. Its Review Status column stayed empty
 <p>Within 15 minutes of publishing, the Creation was first in the public <strong>All</strong> list on
 Bethesda Creations, sorted by Recently Updated. Its card carried a NEW label, our preview art, the start of the
 Overview tagline and the PC, PlayStation and Xbox icons.</p>
-<figure class="shot wide"><a href="img/web-all-creations.webp" target="_blank" rel="noopener"><img src="img/web-all-creations.webp" width="1600" height="553" alt="The All Creations list on Bethesda Creations with Inventory Rotation Fix as the first card, labeled NEW."></a><figcaption>The new Creation at the top of the All list. The card uses the 900x506 preview.</figcaption></figure>
+<figure class="shot"><a href="img/web-all-creations.webp" target="_blank" rel="noopener"><img src="img/web-all-creations.webp" width="1600" height="553" alt="The All Creations list on Bethesda Creations with Inventory Rotation Fix as the first card, labeled NEW."></a><figcaption>The new Creation at the top of the All list. The card uses the 900x506 preview.</figcaption></figure>
 <p>The live page has three tabs for everyone, Overview, History and Details, and two more for the owner, Manage
 and Stats. <strong>History</strong> lists each version
 with its notes and the size for each platform. <strong>Details</strong> shows the version, size and dates for each
 platform. <strong>Stats</strong>, which only the owner sees, charts views, plays, bookmarks, library adds and
 removes, and downloads by day, for any platform.</p>
-<figure class="shot wide"><a href="img/web-history.webp" target="_blank" rel="noopener"><img src="img/web-history.webp" width="1600" height="668" alt="The History tab showing version 1.1.0, its release notes and the sizes for PC, Xbox and PlayStation."></a><figcaption>The History tab.</figcaption></figure>
+<figure class="shot"><a href="img/web-history.webp" target="_blank" rel="noopener"><img src="img/web-history.webp" width="1600" height="668" alt="The History tab showing version 1.1.0, its release notes and the sizes for PC, Xbox and PlayStation."></a><figcaption>The History tab.</figcaption></figure>
 <div class="pair"><figure class="shot"><a href="img/web-details.webp" target="_blank" rel="noopener"><img src="img/web-details.webp" width="1600" height="689" alt="The Details tab with a column each for Computer, Xbox and PlayStation."></a><figcaption>The Details tab lists each platform.</figcaption></figure><figure class="shot"><a href="img/web-stats.webp" target="_blank" rel="noopener"><img src="img/web-stats.webp" width="1600" height="677" alt="The owner-only Stats tab with a daily chart and its filters."></a><figcaption>The Stats tab is for the owner only.</figcaption></figure></div>
 </section>
 
@@ -485,25 +407,8 @@ plugin, archives and zip.</li>
 </main>
 </div>
 <script>
-/* Menu highlight (2026-11-29)
-   Lights the menu link of the section in view. It is the same script on every Richard Presents page. Inline it in a <script> at the end of <body>;
-   it has no dependencies and changes nothing but the links' "active" class and aria-current.
-
-   Settings, as attributes on the menu element (all optional):
-     data-spy="a.sec"      which links inside the menu take part (default: every a[href^="#"]). The hub uses
-                           a.sec so the indented card links never light up.
-     data-spy-line="100"   how far from the top of the window, in px, a section's top must reach to count as
-                           "in view" (default 100). Keep it larger than the sections' scroll-margin-top, so a
-                           menu click always lights the section it jumped to.
-   The menu element is the first element with a data-spy attribute, or else the first .toc.
-
-   window.houseSpy.refresh() asks for a fresh check. The script already rechecks after scrolling, resizing,
-   an address-bar change, any change in the page's size (a search that hides rows or sections, a fold that
-   opens, a chart that draws) and any change to a section's hidden, class or style attribute, so a page
-   rarely needs it. */
 (function () {
   'use strict';
-  // At the end of <body> it starts at once; anywhere earlier it waits for the page to be parsed.
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   function start() {
     var menu = document.querySelector('[data-spy]') || document.querySelector('.toc');
@@ -512,14 +417,13 @@ plugin, archives and zip.</li>
     var line = parseFloat(menu.getAttribute('data-spy-line'));
     if (!(line >= 0)) line = 100;
     var found;
-    try { found = [].slice.call(menu.querySelectorAll(sel)); } catch (err) { return; }   // a bad selector turns it off, quietly
-
-    function byId(raw) {   // an id as written, or as the address bar percent-encodes it
+    try { found = [].slice.call(menu.querySelectorAll(sel)); } catch (err) { return; }
+    function byId(raw) {
       var el = document.getElementById(raw);
       if (!el) { try { el = document.getElementById(decodeURIComponent(raw)); } catch (err) { el = null; } }
       return el;
     }
-    var pairs = [], targets = [];   // pairs: each taking-part link and its section; targets: the sections, in page order
+    var pairs = [], targets = [];
     found.forEach(function (a) {
       var href = a.getAttribute('href') || '';
       if (href.charAt(0) !== '#' || href.length < 2) return;
@@ -529,13 +433,8 @@ plugin, archives and zip.</li>
       if (targets.indexOf(t) < 0) targets.push(t);
     });
     if (!targets.length) return;
-    targets.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });   // 4 = y follows x
-
-    // A section a search or filter has hidden (display: none, on itself or a parent) has no boxes; it is never lit.
+    targets.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });
     function shown(t) { return t.getClientRects().length > 0; }
-
-    // The section the address bar points at (a menu click, Back/Forward or a shared link sets it), if it is on screen.
-    // The hash may name the section itself or anything inside it.
     function hashSection(vis) {
       var el = location.hash.length > 1 ? byId(location.hash.slice(1)) : null;
       while (el && vis.indexOf(el) < 0) el = el.parentElement;
@@ -543,20 +442,16 @@ plugin, archives and zip.</li>
       var r = el.getBoundingClientRect();
       return r.top < window.innerHeight && r.bottom > 0 ? el : null;
     }
-
-    var current, queued = false;   // current starts undefined, so the first check always sets the links
+    var current, queued = false;
     function update() {
       queued = false;
       var vis = targets.filter(shown), cur = null;
       if (vis.length) {
         cur = vis[0];
         for (var i = 0; i < vis.length; i++) { if (vis[i].getBoundingClientRect().top <= line) cur = vis[i]; }
-        // At the very bottom the sections near the end can't reach the line: light the one the reader jumped to if it
-        // is on screen, else the last one. Not when the whole page fits.
         var h = document.documentElement.scrollHeight;
         var bottom = h > window.innerHeight && Math.ceil(window.innerHeight + window.scrollY) >= h - 4;
         if (bottom) {
-          // only a jump to a section after the one at the line counts; an old jump the reader scrolled past doesn't
           var jumped = hashSection(vis);
           cur = jumped && vis.indexOf(jumped) > vis.indexOf(cur) ? jumped : vis[vis.length - 1];
         }
@@ -570,7 +465,6 @@ plugin, archives and zip.</li>
       });
     }
     function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
-
     window.addEventListener('hashchange', queue);
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
@@ -584,7 +478,6 @@ plugin, archives and zip.</li>
     update();
   }
 })();
-
 </script>
 </body>
 </html>
