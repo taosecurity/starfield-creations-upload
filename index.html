@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Uploading a Mod to Starfield Creations: A Worked Example</title>
+<meta name="description" content="A step-by-step record of uploading a finished Starfield plugin to Bethesda Creations for PC, Xbox and PlayStation, with every screen from the Creation Kit and Bethesda.net.">
+<style>
+/* ==========================================================================================
+   house style: house.css (2026-11-29)
+   Taken from the Development Hub's style, with one change chosen on 2026-11-29: the menu is
+   240px wide (the hub had 220px). The group label comes from the PMT Guide (".rail .grp").
+   The rules that go with it are in the style guide beside this file (STYLE-GUIDE.md).
+   Keep every comment in this file free of private names, paths and commit hashes: the blocks
+   below are copied, comments and all, into public pages.
+
+   Every site is one self-contained page: copy the blocks a page needs into its <style>; never
+   link to this file. Each block below says which class names and ids the page must use.
+
+   Blocks, in order:
+     1. Theme variables (light, dark by system setting, dark by data-theme)
+     2. Base (box sizing, body text, links, headings, [hidden])
+     3. Layout and menu (.layout, nav.toc, links, edges, lit link, focus, hover, group labels)
+     4. Header (header#top, .eyebrow, h1, .lede, .byline)
+     5. Panels (section.cat, plus tints for tables and code inside panels, plus .card)
+     6. What's new (section.cat.news)
+     7. Footer
+     8. Narrow screens (the menu becomes a row of chips)
+     9. Smooth scrolling (only when the reader allows motion)
+   ========================================================================================== */
+
+
+/* ---- 1. Theme variables ------------------------------------------------------------------
+   Names used by every block below. Light is the default; dark follows the system setting
+   unless the page sets data-theme="light", and data-theme="dark" forces dark.
+   --h is not set here: each panel, card and menu link sets its own hue, e.g. style="--h: 215".
+   --tint-th-* (table heads and code inside panels) is from the worked-example template that
+   Load Order Facts and Scene Hunt share; the hub has no tables, so it has no --tint-th-*. */
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --panel2: #edf0f5; --fg: #1b2130; --muted: #5b6476; --line: #dce0e8; --accent: #2f56c9;
+  --side: #141925; --side-text: #c9cfdb; --side-muted: #7f889b; --side-hover: #232a3a;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, Consolas, monospace;
+  --tint-s: 70%; --tint-l: 95%; --tint-bd-s: 45%; --tint-bd-l: 85%; --tint-th-s: 55%; --tint-th-l: 90%;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
+  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
+  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
+  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
+  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark }
+
+
+/* ---- 2. Base ------------------------------------------------------------------------------
+   Body text is 15px with a line height of 1.6. There are no width caps on text.
+   [hidden] must win over "header, section { display: grid }" below, or sections that a search
+   hides stay on screen (the reference lists found this; keep it on any page that filters). */
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body); }
+a { color: var(--accent); }
+[hidden] { display: none !important; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: 26px; font-weight: 650; }
+h2 { font-size: 21px; font-weight: 650; line-height: 1.3; }
+p { margin: 0; }
+li::marker { color: var(--muted); }
+
+
+/* ---- 3. Layout and menu --------------------------------------------------------------------
+   Markup:
+     <div class="layout">
+       <nav class="toc" aria-label="Sections"><ul>
+         <li><a class="sec" href="#top">Top</a></li>
+         <li class="gap"><a class="sec edge" style="--h: 25" href="#news">What's new</a></li>
+         <li class="grp">Group label</li>
+         <li><a class="sec edge" style="--h: 215" href="#some-id">Section name <span>12</span></a></li>
+         <li><a class="sub edge" style="--h: 215" href="#a-card">An indented link</a></li>
+       </ul></nav>
+       <main> header#top, sections, footer </main>
+     </div>
+   - .edge gives a link its 4px muted edge in the hue --h; give every link but Top an edge (as the hub does).
+   - .active is set by spy.js on the link of the section in view (with aria-current="location").
+   - li.gap adds space above a link; li.grp is a group label (small, muted, uppercase, as in the PMT Guide).
+   - <span> inside a link is a right-aligned count in mono; a.sub is an indented link.
+   - main keeps the 100rem maximum the pages already have.
+   - scroll-margin-top 16px: a page with a sticky search bar raises it on its sections (the
+     reference lists use 76px) and then sets data-spy-line on the menu larger than every
+     scroll-margin-top the page has, the narrow-screen ones included. */
+.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; align-items: start; }
+.toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--side); color: var(--side-text);
+  padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 12px; }
+.toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; }
+.toc li.gap { margin-top: 10px; }
+.toc li.grp { margin: 14px 0 4px 10px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--side-muted); line-height: 1.3; }
+.toc a { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 4px; color: var(--side-text);
+  text-decoration: none; font-size: 14px; line-height: 1.3; }
+.toc a.sub { padding-left: 20px; }
+.toc a span { color: var(--side-muted); font: 12px var(--mono); }
+.toc a:hover, .toc a:focus-visible { background: var(--side-hover); color: #fff; }
+.toc a.active { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
+.toc a.active:hover { background: rgba(255,255,255,.18); }
+.toc a.edge { box-shadow: inset 4px 0 0 hsl(var(--h) 30% 32%); }
+/* after .active, so focus always shows on the lit link too; light blue in both themes, since the menu is dark in both */
+.toc a:focus-visible { outline: 2px solid #8ea6ff; outline-offset: 1px; }
+main { max-width: 100rem; display: grid; gap: 28px; min-width: 0;
+  padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header, section { display: grid; gap: 12px; min-width: 0; scroll-margin-top: 16px; }
+
+
+/* ---- 4. Header -----------------------------------------------------------------------------
+   Markup: <header id="top"> <p class="eyebrow">build line</p> <h1>Title</h1> <p class="lede">...</p>
+   <p class="byline">By ...</p> <p class="byline">hub line</p> (stat tiles stay as the page has them) </header> */
+header p { color: var(--muted); }
+.eyebrow { font: 12.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .02em; }
+.lede { font-size: 16px; }
+.byline { font-size: 14px; }
+
+
+/* ---- 5. Panels -----------------------------------------------------------------------------
+   Explainer sections only (data tables keep their plain frames, user 2026-11-29).
+   Markup: <section id="..." class="cat" style="--h: 215"> <h2>Heading</h2> ... </section>
+   The panel's hue must match its menu link's --h. Lists inside a panel get the house spacing.
+   The table and code lines are the worked-example template's tints, for small
+   tables and code inside an explainer panel; leave them out if a page has neither.
+   .card: a tile inside a panel with a 5px top stripe in the panel's hue (the hub's cards). */
+section.cat { background: hsl(var(--h) var(--tint-s) var(--tint-l)); border: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l));
+  border-radius: 14px; padding: 16px 18px 18px; }
+section.cat > h2 { font-size: 21px; padding-bottom: 6px; border-bottom: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
+section.cat ul { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; }
+section.cat th, section.cat td { border-bottom-color: hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
+section.cat thead th { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
+section.cat code, section.cat pre { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
+section.cat pre code { background: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid hsl(var(--h) 60% 62%);
+  border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
+
+
+/* ---- 6. What's new -------------------------------------------------------------------------
+   Right after the header (after the stat tiles where a page has them). A warm panel, hue 25,
+   with the heading inside it; items newest first, each starting with a bold date.
+   Markup: <section id="news" class="cat news" style="--h: 25"> <h2>What's new</h2>
+     <ul> <li><strong>2026-11-29.</strong> A full sentence about the change.</li> ... </ul> </section>
+   Needs block 5. The id is the page's own (the hub uses "whats-new", the reference lists "news").
+   .news sets hue 25 even if the inline style is left out. */
+section.news { --h: 25; }
+
+
+/* ---- 7. Footer -----------------------------------------------------------------------------
+   Centered, 12px, muted, with a top border; three <p> lines:
+   who made the page (with the YouTube link), the unofficial-page and trademark sentence, and the
+   link to the page's source repo. The exact wording is in the style guide. */
+footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
+
+
+/* ---- 8. Narrow screens ---------------------------------------------------------------------
+   At 860px and below the menu leaves the side and becomes a wrapping row of chips above the page
+   (the hub's breakpoint, the same as the reference lists'). Group labels become a full-width line
+   that starts a new row of chips. The 28px phone title is the sister sites'. */
+@media (max-width: 860px) {
+  .layout { display: block; }
+  .toc { position: static; height: auto; padding: 14px 16px; }
+  .toc ul { display: flex; flex-wrap: wrap; gap: 4px; }
+  .toc li.gap { margin-top: 0; }
+  .toc li.grp { flex-basis: 100%; margin: 6px 0 0 2px; }
+  .toc a.sub { padding-left: 10px; }
+  h1 { font-size: 28px; }
+  section.cat { padding: 14px 12px 16px; }
+}
+
+
+/* ---- 9. Smooth scrolling -------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+
+code { font: 13px var(--mono); background: var(--panel2); padding: 1px 4px; border-radius: 4px; }
+.frame { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; font-size: 13px; background: var(--panel2); }
+tr:last-child td { border-bottom: 0; }
+figure.shot { margin: 14px 0; }
+figure.shot img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+figure.shot figcaption, figure.flowfig figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start; }
+.pair figure.shot { margin: 14px 0 0; }
+ol.flow { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 22px 26px; counter-reset: none; }
+ol.flow li { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.45; }
+ol.flow li b { display: block; font-size: 14px; margin-bottom: 4px; }
+ol.flow li span { color: var(--muted); }
+ol.flow li:not(:last-child)::after { content: "\2192"; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 16px; }
+
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Sections" data-spy="a.sec"><ul>
+  <li><a class="sec" href="#top">Top</a></li>
+  <li class="gap"><a class="sec edge" style="--h: 25" href="#news">What's new</a></li>
+  <li><a class="sec edge" style="--h: 215" href="#glance">At a glance</a></li>
+  <li><a class="sec edge" style="--h: 150" href="#before">Before you upload</a></li>
+  <li class="grp">In the Creation Kit</li>
+  <li><a class="sec edge" style="--h: 265" href="#load">1. Load the plugin</a></li>
+  <li><a class="sec edge" style="--h: 240" href="#check">Optional: check the record</a></li>
+  <li><a class="sec edge" style="--h: 265" href="#login">2. Log in to Bethesda.net</a></li>
+  <li><a class="sec edge" style="--h: 240" href="#upload">3. Upload and pick the ESM</a></li>
+  <li><a class="sec edge" style="--h: 265" href="#platforms">4. Choose the platforms</a></li>
+  <li><a class="sec edge" style="--h: 240" href="#create">5. Create the Creation</a></li>
+  <li><a class="sec edge" style="--h: 265" href="#sent">6. Upload and Content ID</a></li>
+  <li class="grp">On Bethesda.net</li>
+  <li><a class="sec edge" style="--h: 200" href="#page">7. The unpublished page</a></li>
+  <li><a class="sec edge" style="--h: 175" href="#manage">8. The Manage tab</a></li>
+  <li><a class="sec edge" style="--h: 200" href="#version">9. Version name and notes</a></li>
+  <li><a class="sec edge" style="--h: 175" href="#media">10. Images</a></li>
+  <li><a class="sec edge" style="--h: 200" href="#publish">11. Publish</a></li>
+  <li><a class="sec edge" style="--h: 175" href="#after">12. After publishing</a></li>
+  <li><a class="sec edge" style="--h: 310" href="#surprises">What surprised us</a></li>
+  <li><a class="sec edge" style="--h: 120" href="#reading">Further reading</a></li>
+</ul></nav>
+<main>
+<header id="top">
+  <p class="eyebrow">Creation Kit 1.16.244.0 &middot; uploaded 2026-11-30 &middot; built 2026-11-30</p>
+  <h1>Uploading a Mod to Starfield Creations: A Worked Example</h1>
+  <p class="lede">This page follows one real upload from start to finish. It shows how a finished plugin built outside the Creation Kit went to Bethesda Creations for PC, Xbox and PlayStation, with every screen we met and the things that surprised us.</p>
+  <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
+  <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/">Richard Presents Development Hub</a>.</p>
+</header>
+
+<section id="news" class="cat news" style="--h: 25">
+<h2>What's new</h2>
+<ul><li><strong>2026-11-30.</strong> This is the first version. It walks through the upload of Inventory Rotation Fix 1.1.0 to Creations for PC, Xbox and PlayStation, step by step, with the screens we saw.</li></ul>
+</section>
+
+<section id="glance" class="cat" style="--h: 215">
+<h2>At a glance</h2>
+<p>On 2026-11-30 we uploaded our mod Inventory Rotation Fix 1.1.0 to Bethesda Creations for PC, Xbox and
+PlayStation, and published it the same afternoon. The mod is one small plugin with no scripts and no archives, and
+it was built with a program, not saved from the Creation Kit. This page shows each screen we met, in order, and
+notes what surprised us. The Creation is live at <a href="https://creations.bethesda.net/en/starfield/details/16ec5bb2-fe8e-4e83-8e6d-6000b7ab832c/Inventory_Rotation_Fix" target="_blank" rel="noopener">Inventory Rotation Fix on Creations</a>.</p>
+<ul>
+<li>A plugin that is already an ESM goes through a <strong>Pick ESM</strong> box, and the Creation Kit uploads it
+without saving it again.</li>
+<li>Set Master Size is grayed out on that route, probably because a finished ESM already has its size.</li>
+<li>A plugin with no archives gets one "no archives" warning per platform, and you answer Yes to each.</li>
+<li>The upload leaves the Creation <strong>unpublished</strong>. The images, the tagline, the version name and the
+Publish button are all on the Creation's web page.</li>
+<li>The web page asks for a <strong>900x506</strong> preview, a header of up to <strong>3640x900</strong> and
+gallery images of up to <strong>3840x2160</strong>.</li>
+<li>Publishing took effect at once. The Creations list in the Creation Kit showed PUBLISHED with no review step.</li>
+</ul>
+<figure class="flowfig"><ol class="flow" aria-label="The upload in nine steps"><li><b>1. Build</b><span>You finish the plugin as an ESM and check it.</span></li><li><b>2. Load</b><span>You set it as the active file in the Creation Kit.</span></li><li><b>3. Log in</b><span>You sign in to Bethesda.net from the File menu.</span></li><li><b>4. Upload</b><span>The Creation Kit asks you to pick the ESM.</span></li><li><b>5. Platforms</b><span>You tick PC, Xbox and PlayStation.</span></li><li><b>6. Create</b><span>You give the title, description and categories.</span></li><li><b>7. Content ID</b><span>The upload ends with an unpublished Creation.</span></li><li><b>8. Manage</b><span>On the website you add images, the tagline and the version.</span></li><li><b>9. Publish</b><span>One click makes it live on every platform.</span></li></ol><figcaption>The upload takes nine steps. The first six happen in the Creation Kit, and the last three happen on the Creation's page on Bethesda.net.</figcaption></figure>
+</section>
+
+<section id="before" class="cat" style="--h: 150">
+<h2>Before you upload</h2>
+<p>We started with a finished plugin, <code>InventoryRotationFix.esm</code>. It holds one record, a game setting,
+and its only master is <code>Starfield.esm</code>. It is flagged as a small master, which the Creation Kit lists as
+"Master File (Light)". It needs no scripts, models, textures or sounds, so there was no archive to build. The same
+file had passed our own in-game test and was already released on Nexus Mods and GitHub.</p>
+<ul>
+<li>We checked the plugin with <a href="https://github.com/taosecurity/sf-mod-check" target="_blank" rel="noopener">sf-mod-check</a>, using
+<code>sf-mod-check release &lt;zip&gt; --profile creations</code>. That run looks for the problems that stop a
+Creation on consoles, such as masters that aren't on Creations, missing archives and loose files. It found none.</li>
+<li>We wrote down the plugin's SHA-256 hash before the upload, so we could check afterward whether the Creation Kit
+had changed the file. It hadn't.</li>
+<li>We wrote the description as plain text in advance. The description box takes no Markdown, so our Nexus text
+needed a few changes, which the last section lists.</li>
+</ul>
+</section>
+
+<section id="load" class="cat" style="--h: 265">
+<h2>1. Load the plugin</h2>
+<p>Open the Creation Kit, choose <strong>File &gt; Data</strong>, tick your plugin, click
+<strong>Set as Active File</strong> and click OK. The Data window shows the plugin's status and its masters. Our
+load order is hidden in these pictures, because only the plugin being uploaded matters here.</p>
+<div class="pair"><figure class="shot"><a href="img/ck-data-select.webp" target="_blank" rel="noopener"><img src="img/ck-data-select.webp" width="1296" height="866" alt="The Creation Kit Data window with InventoryRotationFix.esm ticked and the other plugins hidden."></a><figcaption>The Data window lists the plugin as Master File (Light), with Starfield.esm as its only parent master. The grayed Created By box said Bethesda Game Studios, which made no difference to the upload.</figcaption></figure><figure class="shot"><a href="img/ck-data-active.webp" target="_blank" rel="noopener"><img src="img/ck-data-active.webp" width="1296" height="866" alt="The same Data window with the Set as Active File button selected."></a><figcaption>We clicked Set as Active File, then OK. The Creation Kit still treated the ESM as "no active plugin" when we uploaded, as step 3 shows.</figcaption></figure></div>
+<figure class="shot"><a href="img/ck-loaded.webp" target="_blank" rel="noopener"><img src="img/ck-loaded.webp" width="1330" height="640" alt="The Creation Kit main window after loading, with the Object Window showing all forms."></a><figcaption>Once the load finishes, the Object Window lists every form. The title bar shows the Creation Kit version we used, 1.16.244.0.</figcaption></figure>
+</section>
+
+<section id="check" class="cat" style="--h: 240">
+<h2>Optional: check the record</h2>
+<p>We wanted to see our one record in the Creation Kit before uploading it. The Object Window's text filter found
+nothing, because the Object Window doesn't list game settings at all. Game settings have their own
+<strong>Game Settings</strong> window, which opens from the <strong>Gameplay</strong> menu. Its filter found
+<code>fMinRotateRads</code> with our value of 0. We closed the window without changing anything, so the plugin stayed
+exactly as we built it.</p>
+<div class="pair"><figure class="shot"><a href="img/ck-object-filter.webp" target="_blank" rel="noopener"><img src="img/ck-object-filter.webp" width="1325" height="652" alt="The Object Window with an empty text filter, listing all forms."></a><figcaption>The Object Window lists forms by category.</figcaption></figure><figure class="shot"><a href="img/ck-object-filter-empty.webp" target="_blank" rel="noopener"><img src="img/ck-object-filter-empty.webp" width="1325" height="652" alt="The Object Window with the text filter MinRotate and an empty list."></a><figcaption>Typing MinRotate in its text filter finds nothing, because game settings aren't listed there.</figcaption></figure></div>
+<figure class="shot"><a href="img/ck-game-settings.webp" target="_blank" rel="noopener"><img src="img/ck-game-settings.webp" width="1446" height="933" alt="The Game Settings window with the filter MinRotate, showing fMinRotateRads set to 0.0000."></a><figcaption>The Game Settings window finds the record. It shows fMinRotateRads with the value 0.0000.</figcaption></figure>
+</section>
+
+<section id="login" class="cat" style="--h: 265">
+<h2>2. Log in to Bethesda.net</h2>
+<p>The upload command stays grayed out until you sign in. Choose <strong>File &gt; Login to Bethesda.net</strong>
+and sign in with your Bethesda.net account. The account must be the one you want the Creation listed under, because
+its name appears as the author on the Creation's page.</p>
+<div class="pair"><figure class="shot"><a href="img/ck-file-login.webp" target="_blank" rel="noopener"><img src="img/ck-file-login.webp" width="700" height="530" alt="The Creation Kit File menu with Login to Bethesda.net highlighted and the upload command grayed out."></a><figcaption>Before you sign in, Upload Plugin and Archive to Bethesda.net is grayed out.</figcaption></figure><figure class="shot"><a href="img/ck-login.webp" target="_blank" rel="noopener"><img src="img/ck-login.webp" width="480" height="361" alt="The Bethesda.net Login box with the user name filled in and the password field hidden."></a><figcaption>The login box has a Save check box and a Create Account link. We hid the password field in this picture.</figcaption></figure></div>
+</section>
+
+<section id="upload" class="cat" style="--h: 240">
+<h2>3. Upload and pick the ESM</h2>
+<p>After you sign in, choose <strong>File &gt; Upload Plugin and Archive to Bethesda.net</strong>. The Creation Kit
+uploads the active plugin. Our plugin was already an ESM, and it didn't count as the active plugin here, even though
+we had set it active. Instead the Creation Kit showed a <strong>Pick ESM</strong> box that offers to package and
+upload an existing ESM. Ours was already selected in its
+list, so we clicked OK.</p>
+<div class="pair"><figure class="shot"><a href="img/ck-file-upload.webp" target="_blank" rel="noopener"><img src="img/ck-file-upload.webp" width="700" height="530" alt="The File menu after signing in, with Upload Plugin and Archive to Bethesda.net highlighted."></a><figcaption>After you sign in, the upload command is available and Logout appears.</figcaption></figure><figure class="shot"><a href="img/ck-pick-esm.webp" target="_blank" rel="noopener"><img src="img/ck-pick-esm.webp" width="497" height="190" alt="The Pick ESM box saying No active plugin - pick an ESM to package and upload instead, with InventoryRotationFix.esm selected."></a><figcaption>The Pick ESM box is the route for a plugin built outside the Creation Kit.</figcaption></figure></div>
+</section>
+
+<section id="platforms" class="cat" style="--h: 265">
+<h2>4. Choose the platforms</h2>
+<p>The <strong>Select Data To Upload</strong> window has one panel per platform. We ticked PC, XBox and
+PlayStation, and each panel already showed our ESM. <strong>Set Master Size</strong> was grayed out in all three,
+probably because a finished ESM already has its size. The Archive(s) box and Generate button were grayed out too, and we left
+<strong>Include Archives</strong> unticked, because the mod has no archives.</p>
+<figure class="shot"><a href="img/ck-select-data.webp" target="_blank" rel="noopener"><img src="img/ck-select-data.webp" width="1070" height="698" alt="The Select Data To Upload window with PC, XBox and PlayStation ticked, each with InventoryRotationFix.esm and a grayed Set Master Size."></a><figcaption>Each platform gets the same plugin. Master size can't be changed on the Pick ESM route.</figcaption></figure>
+<p>After OK, the Creation Kit warned once for each platform that the Creation has no archives. A records-only mod
+has nothing to archive, so we answered <strong>Yes</strong> to all three.</p>
+<figure class="shot"><a href="img/ck-no-archives.webp" target="_blank" rel="noopener"><img src="img/ck-no-archives.webp" width="607" height="711" alt="Three warnings: You are submitting a Creation for PC, for XBox and for PlayStation that has no archives. Continue?"></a><figcaption>The no-archives warning appears for PC, Xbox and PlayStation in turn.</figcaption></figure>
+</section>
+
+<section id="create" class="cat" style="--h: 240">
+<h2>5. Create the Creation</h2>
+<p>Next comes the <strong>Bethesda.net Creations Admin</strong> window, which lists your Creations with their
+Content ID, status, platforms and link. Ours was empty, because this was our first Creation, so we clicked
+<strong>Create New Creation</strong>.</p>
+<figure class="shot"><a href="img/ck-admin-empty.webp" target="_blank" rel="noopener"><img src="img/ck-admin-empty.webp" width="1599" height="709" alt="The empty Bethesda.net Creations Admin window with the Create New Creation button."></a><figcaption>The Creations Admin window before our first upload.</figcaption></figure>
+<p>The <strong>Creating new content</strong> window asks for a title, a description and one to five categories.
+The title had 233 characters left after our 22, which suggests a limit of 255. The description had 7,284 characters
+left after our text of about 2,700, which suggests a limit of about 10,000. We first ticked Gameplay, then changed
+to <strong>UI</strong>, the category closest to the one we used on Nexus Mods. Then we clicked
+<strong>Create</strong>.</p>
+<div class="pair"><figure class="shot"><a href="img/ck-create-gameplay.webp" target="_blank" rel="noopener"><img src="img/ck-create-gameplay.webp" width="821" height="799" alt="The Creating new content window with the title, the description and the Gameplay category ticked."></a><figcaption>The description box shows a characters-remaining counter.</figcaption></figure><figure class="shot"><a href="img/ck-create-ui.webp" target="_blank" rel="noopener"><img src="img/ck-create-ui.webp" width="822" height="791" alt="The same window scrolled to the end of the category list, with UI ticked."></a><figcaption>We chose UI from the full list, which runs from Apparel to World.</figcaption></figure></div>
+</section>
+
+<section id="sent" class="cat" style="--h: 265">
+<h2>6. Upload and Content ID</h2>
+<p>A progress window counts up to 100 percent. Ours said "Uploading PC content", but all three platforms arrived, as
+the web page later showed. When it finishes, <strong>Creation Upload Complete</strong> gives the Creation's Content
+ID and a link to its page.</p>
+<div class="pair"><figure class="shot"><a href="img/ck-upload-progress.webp" target="_blank" rel="noopener"><img src="img/ck-upload-progress.webp" width="570" height="428" alt="The Bethesda.net Upload Progress window at 100 percent over the Creating new content window."></a><figcaption>The progress window counts up to 100 percent.</figcaption></figure><figure class="shot"><a href="img/ck-upload-complete.webp" target="_blank" rel="noopener"><img src="img/ck-upload-complete.webp" width="538" height="400" alt="The Creation Upload Complete message with a link and the Creation Content ID."></a><figcaption>Save the Content ID. It names your Creation in the Creations Admin list.</figcaption></figure></div>
+<p>The Creations Admin list then showed the new Creation as <strong>UNPUBLISHED</strong>, with all three platforms
+and its web address. It isn't public until you publish it on the website.</p>
+<figure class="shot wide"><a href="img/ck-admin-unpublished.webp" target="_blank" rel="noopener"><img src="img/ck-admin-unpublished.webp" width="1600" height="137" alt="The Creations Admin list with Inventory Rotation Fix, status UNPUBLISHED, platforms PlayStation, PC and Xbox."></a><figcaption>After the upload the Creation exists but is unpublished.</figcaption></figure>
+<p>Afterward we checked the plugin in our Data folder. Its SHA-256 hash and date were unchanged, so the Creation
+Kit had packaged the file as it was, without saving it again.</p>
+</section>
+
+<section id="page" class="cat" style="--h: 200">
+<h2>7. The unpublished page</h2>
+<p>The link opens the Creation's page on Bethesda.net with an UNPUBLISHED banner, Bethesda's placeholder art and
+our description. The description is plain text, but lines that start with a dash came out as a bulleted list. The
+owner sees two extra tabs, <strong>Manage</strong> and <strong>Stats</strong>, marked with a key.</p>
+<figure class="shot wide"><a href="img/web-unpublished.webp" target="_blank" rel="noopener"><img src="img/web-unpublished.webp" width="1600" height="693" alt="The Creation&#x27;s page on Bethesda.net with an UNPUBLISHED banner and placeholder art."></a><figcaption>The page right after the upload, before any images were added.</figcaption></figure>
+</section>
+
+<section id="manage" class="cat" style="--h: 175">
+<h2>8. The Manage tab</h2>
+<p>The Manage tab is where the rest of the work happens. A bar at the top keeps your changes as a draft and has the
+<strong>Publish</strong> button. Below it are Localization, Basic Info, Platforms, Versions, Media, Dependencies and
+Status.</p>
+<figure class="shot wide"><a href="img/web-publish-bar.webp" target="_blank" rel="noopener"><img src="img/web-publish-bar.webp" width="1600" height="209" alt="The Publish Creation bar with Draft Saved and the Publish button."></a><figcaption>Changes are saved as a draft until you click Publish.</figcaption></figure>
+<ul>
+<li><strong>Basic Info</strong> holds the title, the categories, the <strong>Overview</strong> and the full
+description. The Overview is a tagline of up to 180 characters of plain text, shown in lists, at the top of the page
+and in link previews. It was empty after the upload, so we wrote one. The full description allows 10,000
+characters.</li>
+<li><strong>Platforms</strong> has one switch per platform. All three were on.</li>
+<li><strong>Dependencies</strong> lists other Creations that yours needs. Ours needs none.</li>
+</ul>
+<div class="pair"><figure class="shot"><a href="img/web-overview.webp" target="_blank" rel="noopener"><img src="img/web-overview.webp" width="1410" height="355" alt="The Overview field with a 180-character tagline, and the start of the full description."></a><figcaption>The Overview is the one-line tagline. Ours used all 180 characters.</figcaption></figure><figure class="shot"><a href="img/web-platforms.webp" target="_blank" rel="noopener"><img src="img/web-platforms.webp" width="1520" height="580" alt="The Platforms section with Computer, PlayStation and Xbox all enabled."></a><figcaption>Each platform the upload included is switched on.</figcaption></figure></div>
+</section>
+
+<section id="version" class="cat" style="--h: 200">
+<h2>9. Version name and notes</h2>
+<p>The upload created a version named <strong>1.00</strong>. Our mod is version 1.1.0 on Nexus Mods and GitHub, so
+we changed the name to <strong>1.1.0</strong>. The page says the version name can only change when new files are
+uploaded, so set it before you publish. The <strong>version notes</strong> are required and allow 2,000 characters.
+They started with the placeholder "== Describe this release ==", and we replaced it with "1.1.0 Initial release."
+The section also lists the package for each platform. Ours were about 19 KB each, much larger than the 169-byte
+plugin.</p>
+<figure class="shot"><a href="img/web-versions.webp" target="_blank" rel="noopener"><img src="img/web-versions.webp" width="1600" height="1444" alt="The Versions section with version name 1.1.0, the version notes and three packages for PC, Xbox and PlayStation."></a><figcaption>The version name, the notes and the package for each platform.</figcaption></figure>
+</section>
+
+<section id="media" class="cat" style="--h: 175">
+<h2>10. Images</h2>
+<p>The Media section takes three kinds of image, each a JPEG or PNG of at most 6 MB. Read its own sizes, because
+they differ from the sizes we had seen quoted elsewhere.</p>
+<div class="frame"><table>
+<thead><tr><th>Image</th><th>What the page says</th><th>What we uploaded</th></tr></thead>
+<tbody>
+<tr><td>Preview ("box art")</td><td>Recommended 900x506. It is shown at 16:9 on the website and may have its top and
+bottom cut to 12:5 in the game. It is used in lists, search results and link previews.</td><td>A 900x506 picture
+with everything important in the middle band.</td></tr>
+<tr><td>Header</td><td>At most 3640x900. It is the cover at the top of the page, slightly cropped depending on the
+screen size, and the page samples a highlight color from its lower third.</td><td>A 3640x900 picture.</td></tr>
+<tr><td>Gallery</td><td>Up to 12 images of at most 3840x2160, or YouTube videos. A video in the first position gets
+a larger thumbnail.</td><td>Two 1920x1080 pictures and two YouTube videos.</td></tr>
+</tbody></table></div>
+<figure class="shot"><a href="img/web-media-rules.webp" target="_blank" rel="noopener"><img src="img/web-media-rules.webp" width="1600" height="1671" alt="The Media section with the size rules for the preview, header and gallery, all empty."></a><figcaption>The size rules, as the Media section shows them.</figcaption></figure>
+<p>Our first try was a square 260x260 picture. The <strong>Edit Preview Art</strong> tool then asked for a wide crop
+and cut off most of the picture. A 900x506 picture fits the crop exactly.</p>
+<div class="pair"><figure class="shot"><a href="img/web-square-trap.webp" target="_blank" rel="noopener"><img src="img/web-square-trap.webp" width="1600" height="611" alt="The Edit Preview Art crop tool with a wide crop box over a square picture."></a><figcaption>A square picture loses its top and bottom in the preview crop.</figcaption></figure><figure class="shot"><a href="img/web-media-square.webp" target="_blank" rel="noopener"><img src="img/web-media-square.webp" width="1480" height="540" alt="The Preview slot showing the cropped square picture."></a><figcaption>This is what the saved square preview looked like.</figcaption></figure></div>
+<div class="pair"><figure class="shot"><a href="img/art-preview.webp" target="_blank" rel="noopener"><img src="img/art-preview.webp" width="900" height="506" alt="Our 900x506 preview picture."></a><figcaption>Our 900x506 preview, with the item and the title side by side.</figcaption></figure><figure class="shot"><a href="img/art-header.webp" target="_blank" rel="noopener"><img src="img/art-header.webp" width="1600" height="396" alt="Our 3640x900 header picture."></a><figcaption>Our 3640x900 header, with the same layout.</figcaption></figure></div>
+<figure class="shot"><a href="img/web-media-new.webp" target="_blank" rel="noopener"><img src="img/web-media-new.webp" width="1480" height="758" alt="The Gallery part of the Media section with two pictures and two YouTube videos."></a><figcaption>The finished gallery. The two videos show the mod with and without the fix.</figcaption></figure>
+<p>The header's thumbnail in the Manage tab is a small box that shows only the middle of a wide header, so it cut off
+our title. The live page shows much more of it, and how much depends on the width of the browser window.</p>
+<figure class="shot"><a href="img/web-header-thumb.webp" target="_blank" rel="noopener"><img src="img/web-header-thumb.webp" width="1480" height="570" alt="The Header slot in the Manage tab with the title cut off at the right."></a><figcaption>The Manage tab's thumbnail cuts the header. Judge it on the live page.</figcaption></figure>
+<div class="pair"><figure class="shot"><a href="img/web-live-wide.webp" target="_blank" rel="noopener"><img src="img/web-live-wide.webp" width="1600" height="690" alt="The live page on a wide screen, showing the whole header."></a><figcaption>On a wide screen the whole header shows.</figcaption></figure><figure class="shot"><a href="img/web-live-normal.webp" target="_blank" rel="noopener"><img src="img/web-live-normal.webp" width="1600" height="1028" alt="The live page in a normal window, with the header cropped and enlarged."></a><figcaption>In a normal window the header is cropped and enlarged.</figcaption></figure></div>
+</section>
+
+<section id="publish" class="cat" style="--h: 200">
+<h2>11. Publish</h2>
+<p>When the draft is complete, click <strong>Publish</strong>. Ours went live at once. The bar changed to
+<strong>No changes</strong>, the page showed <strong>PUBLISHED</strong>, and the Creations Admin list in the Creation
+Kit changed from UNPUBLISHED to PUBLISHED. Its Review Status column stayed empty, and we saw no review step.</p>
+<figure class="shot wide"><a href="img/web-no-changes.webp" target="_blank" rel="noopener"><img src="img/web-no-changes.webp" width="1600" height="702" alt="The Manage tab after publishing, with the PUBLISHED badge and a No Changes bar."></a><figcaption>After publishing, the bar says No changes.</figcaption></figure>
+<figure class="shot wide"><a href="img/ck-admin-published.webp" target="_blank" rel="noopener"><img src="img/ck-admin-published.webp" width="1600" height="137" alt="The Creations Admin list with Inventory Rotation Fix now PUBLISHED."></a><figcaption>The Creation Kit's list shows PUBLISHED, with an empty Review Status.</figcaption></figure>
+</section>
+
+<section id="after" class="cat" style="--h: 175">
+<h2>12. After publishing</h2>
+<p>Within 15 minutes of publishing, the Creation was first in the public <strong>All</strong> list on
+Bethesda Creations, sorted by Recently Updated. Its card carried a NEW label, our preview art, the start of the
+Overview tagline and the PC, PlayStation and Xbox icons.</p>
+<figure class="shot wide"><a href="img/web-all-creations.webp" target="_blank" rel="noopener"><img src="img/web-all-creations.webp" width="1600" height="553" alt="The All Creations list on Bethesda Creations with Inventory Rotation Fix as the first card, labeled NEW."></a><figcaption>The new Creation at the top of the All list. The card uses the 900x506 preview.</figcaption></figure>
+<p>The live page has three tabs for everyone, Overview, History and Details, and two more for the owner, Manage
+and Stats. <strong>History</strong> lists each version
+with its notes and the size for each platform. <strong>Details</strong> shows the version, size and dates for each
+platform. <strong>Stats</strong>, which only the owner sees, charts views, plays, bookmarks, library adds and
+removes, and downloads by day, for any platform.</p>
+<figure class="shot wide"><a href="img/web-history.webp" target="_blank" rel="noopener"><img src="img/web-history.webp" width="1600" height="668" alt="The History tab showing version 1.1.0, its release notes and the sizes for PC, Xbox and PlayStation."></a><figcaption>The History tab.</figcaption></figure>
+<div class="pair"><figure class="shot"><a href="img/web-details.webp" target="_blank" rel="noopener"><img src="img/web-details.webp" width="1600" height="689" alt="The Details tab with a column each for Computer, Xbox and PlayStation."></a><figcaption>The Details tab lists each platform.</figcaption></figure><figure class="shot"><a href="img/web-stats.webp" target="_blank" rel="noopener"><img src="img/web-stats.webp" width="1600" height="677" alt="The owner-only Stats tab with a daily chart and its filters."></a><figcaption>The Stats tab is for the owner only.</figcaption></figure></div>
+</section>
+
+<section id="surprises" class="cat" style="--h: 310">
+<h2>What surprised us</h2>
+<div class="frame"><table>
+<thead><tr><th>What we expected</th><th>What happened</th></tr></thead>
+<tbody>
+<tr><td>Setting the ESM as the active file would let us upload it directly.</td><td>The Creation Kit said there was
+no active plugin and offered the Pick ESM box, which worked.</td></tr>
+<tr><td>We would choose Small for Set Master Size.</td><td>Set Master Size was grayed out. The ESM was already a
+small master, which is probably why.</td></tr>
+<tr><td>The Creation Kit might save the plugin again before packaging it.</td><td>The plugin in our Data folder was
+unchanged after the upload. Its hash matched.</td></tr>
+<tr><td>The Object Window would find our game setting.</td><td>Game settings are only in the Game Settings window,
+under the Gameplay menu.</td></tr>
+<tr><td>A square 260x260 box art and 1315x740 screenshots, as we had read elsewhere.</td><td>The Media section asks
+for a 900x506 preview, a header of up to 3640x900 and gallery images of up to 3840x2160.</td></tr>
+<tr><td>The header thumbnail in the Manage tab shows what visitors see.</td><td>It shows only the middle. The live
+page shows more, and how much depends on the window width.</td></tr>
+<tr><td>The version would take its number from somewhere in the upload.</td><td>It was named 1.00 until we changed
+it to 1.1.0.</td></tr>
+<tr><td>Publishing would start a review.</td><td>It went live at once, and the Review Status column stayed
+empty.</td></tr>
+<tr><td>Our Nexus Mods text would work as the description.</td><td>We removed the lines about installing a zip with a
+mod manager and about the LICENSE file in the zip, because a Creation ships only the plugin. We also marked the
+console and INI tips as PC only.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="reading" class="cat" style="--h: 120">
+<h2>Further reading</h2>
+<ul>
+<li><a href="https://creations.bethesda.net/en/starfield/details/16ec5bb2-fe8e-4e83-8e6d-6000b7ab832c/Inventory_Rotation_Fix" target="_blank" rel="noopener">Inventory Rotation Fix on Bethesda Creations</a>, the Creation this page describes. It is also on
+<a href="https://www.nexusmods.com/starfield/mods/18941" target="_blank" rel="noopener">Nexus Mods</a> and
+<a href="https://github.com/taosecurity/InventoryRotationFix" target="_blank" rel="noopener">GitHub</a>.</li>
+<li><a href="https://creations.bethesda.net/" target="_blank" rel="noopener">Bethesda Creations</a> has links to Bethesda's guidelines and Creation
+Kit documentation at the top of every page.</li>
+<li><a href="https://stepmodifications.org/wiki/Starfield:Creation_Kit" target="_blank" rel="noopener">The STEP wiki's Starfield Creation Kit page</a>
+covers installing and setting up the Creation Kit.</li>
+<li><a href="https://github.com/taosecurity/sf-mod-check" target="_blank" rel="noopener">sf-mod-check</a> checks a release before upload, including
+the Creations rules, and <a href="https://github.com/taosecurity/sf-mod-build" target="_blank" rel="noopener">sf-mod-build</a> builds a mod's
+plugin, archives and zip.</li>
+</ul>
+</section>
+
+<footer>
+  <p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p>
+  <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media. The screenshots show Bethesda's Creation Kit and website as they looked on 2026-11-30.</p>
+  <p>The source is at <a href="https://github.com/taosecurity/starfield-creations-upload" target="_blank" rel="noopener">github.com/taosecurity/starfield-creations-upload</a>.</p>
+</footer>
+</main>
+</div>
+<script>
+/* Menu highlight (2026-11-29)
+   Lights the menu link of the section in view. It is the same script on every Richard Presents page. Inline it in a <script> at the end of <body>;
+   it has no dependencies and changes nothing but the links' "active" class and aria-current.
+
+   Settings, as attributes on the menu element (all optional):
+     data-spy="a.sec"      which links inside the menu take part (default: every a[href^="#"]). The hub uses
+                           a.sec so the indented card links never light up.
+     data-spy-line="100"   how far from the top of the window, in px, a section's top must reach to count as
+                           "in view" (default 100). Keep it larger than the sections' scroll-margin-top, so a
+                           menu click always lights the section it jumped to.
+   The menu element is the first element with a data-spy attribute, or else the first .toc.
+
+   window.houseSpy.refresh() asks for a fresh check. The script already rechecks after scrolling, resizing,
+   an address-bar change, any change in the page's size (a search that hides rows or sections, a fold that
+   opens, a chart that draws) and any change to a section's hidden, class or style attribute, so a page
+   rarely needs it. */
+(function () {
+  'use strict';
+  // At the end of <body> it starts at once; anywhere earlier it waits for the page to be parsed.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  function start() {
+    var menu = document.querySelector('[data-spy]') || document.querySelector('.toc');
+    if (!menu) return;
+    var sel = menu.getAttribute('data-spy') || 'a[href^="#"]';
+    var line = parseFloat(menu.getAttribute('data-spy-line'));
+    if (!(line >= 0)) line = 100;
+    var found;
+    try { found = [].slice.call(menu.querySelectorAll(sel)); } catch (err) { return; }   // a bad selector turns it off, quietly
+
+    function byId(raw) {   // an id as written, or as the address bar percent-encodes it
+      var el = document.getElementById(raw);
+      if (!el) { try { el = document.getElementById(decodeURIComponent(raw)); } catch (err) { el = null; } }
+      return el;
+    }
+    var pairs = [], targets = [];   // pairs: each taking-part link and its section; targets: the sections, in page order
+    found.forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      var t = byId(href.slice(1));
+      if (!t) return;
+      pairs.push({ a: a, t: t });
+      if (targets.indexOf(t) < 0) targets.push(t);
+    });
+    if (!targets.length) return;
+    targets.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });   // 4 = y follows x
+
+    // A section a search or filter has hidden (display: none, on itself or a parent) has no boxes; it is never lit.
+    function shown(t) { return t.getClientRects().length > 0; }
+
+    // The section the address bar points at (a menu click, Back/Forward or a shared link sets it), if it is on screen.
+    // The hash may name the section itself or anything inside it.
+    function hashSection(vis) {
+      var el = location.hash.length > 1 ? byId(location.hash.slice(1)) : null;
+      while (el && vis.indexOf(el) < 0) el = el.parentElement;
+      if (!el) return null;
+      var r = el.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > 0 ? el : null;
+    }
+
+    var current, queued = false;   // current starts undefined, so the first check always sets the links
+    function update() {
+      queued = false;
+      var vis = targets.filter(shown), cur = null;
+      if (vis.length) {
+        cur = vis[0];
+        for (var i = 0; i < vis.length; i++) { if (vis[i].getBoundingClientRect().top <= line) cur = vis[i]; }
+        // At the very bottom the sections near the end can't reach the line: light the one the reader jumped to if it
+        // is on screen, else the last one. Not when the whole page fits.
+        var h = document.documentElement.scrollHeight;
+        var bottom = h > window.innerHeight && Math.ceil(window.innerHeight + window.scrollY) >= h - 4;
+        if (bottom) {
+          // only a jump to a section after the one at the line counts; an old jump the reader scrolled past doesn't
+          var jumped = hashSection(vis);
+          cur = jumped && vis.indexOf(jumped) > vis.indexOf(cur) ? jumped : vis[vis.length - 1];
+        }
+      }
+      if (cur === current) return;
+      current = cur;
+      pairs.forEach(function (p) {
+        var on = p.t === cur;
+        p.a.classList.toggle('active', on);
+        if (on) p.a.setAttribute('aria-current', 'location'); else p.a.removeAttribute('aria-current');
+      });
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+
+    window.addEventListener('hashchange', queue);
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    if ('ResizeObserver' in window) new ResizeObserver(queue).observe(document.body);
+    if ('MutationObserver' in window) {
+      var mo = new MutationObserver(queue);
+      targets.forEach(function (t) { mo.observe(t, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); });
+    }
+    window.houseSpy = { refresh: queue };
+    update();
+  }
+})();
+
+</script>
+</body>
+</html>
