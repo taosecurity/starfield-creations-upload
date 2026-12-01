@@ -138,12 +138,15 @@ figure.flowfig { margin: 14px 0; }
   <li><a class="sec edge" style="--h: 175" href="#media">10. Images</a></li>
   <li><a class="sec edge" style="--h: 200" href="#publish">11. Publish</a></li>
   <li><a class="sec edge" style="--h: 175" href="#after">12. After publishing</a></li>
+  <li class="grp">Part 2: a mod with archives</li>
+  <li><a class="sec edge" style="--h: 100" href="#archives">Part 2: A mod with archives</a></li>
+  <li><a class="sec edge" style="--h: 340" href="#lessons">Part 2: What else we learned</a></li>
   <li><a class="sec edge" style="--h: 310" href="#surprises">What surprised us</a></li>
   <li><a class="sec edge" style="--h: 120" href="#reading">Further reading</a></li>
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Creation Kit 1.16.244.0 &middot; uploaded 2026-11-30 &middot; built 2026-11-30</p>
+  <p class="eyebrow">Creation Kit 1.16.244.0 &middot; uploaded 2026-11-30 &middot; built 2026-12-01</p>
   <h1>Uploading a Mod to Starfield Creations: A Worked Example</h1>
   <p class="lede">This page follows one real upload from start to finish. It shows how a finished plugin built outside the Creation Kit went to Bethesda Creations for PC, Xbox and PlayStation, with every screen we met and the things that surprised us.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
@@ -152,7 +155,7 @@ figure.flowfig { margin: 14px 0; }
 
 <section id="news" class="cat news" style="--h: 25">
 <h2>What's new</h2>
-<ul><li><strong>2026-11-30.</strong> This is the first version. It walks through the upload of Inventory Rotation Fix 1.1.0 to Creations for PC, Xbox and PlayStation, step by step, with the screens we saw.</li></ul>
+<ul><li><strong>2026-12-01.</strong> Part 2 adds a second example, Clean Hit 1.2.1, a mod with archives. It covers the archive file names, Windows line endings for the description, and how the live page crops the header.</li><li><strong>2026-11-30.</strong> This is the first version. It walks through the upload of Inventory Rotation Fix 1.1.0 to Creations for PC, Xbox and PlayStation, step by step, with the screens we saw.</li></ul>
 </section>
 
 <section id="glance" class="cat" style="--h: 215">
@@ -356,6 +359,63 @@ removes, and downloads by day, for any platform.</p>
 <div class="pair"><figure class="shot"><a href="img/web-details.webp" target="_blank" rel="noopener"><img src="img/web-details.webp" width="1600" height="689" alt="The Details tab with a column each for Computer, Xbox and PlayStation."></a><figcaption>The Details tab lists each platform.</figcaption></figure><figure class="shot"><a href="img/web-stats.webp" target="_blank" rel="noopener"><img src="img/web-stats.webp" width="1600" height="677" alt="The owner-only Stats tab with a daily chart and its filters."></a><figcaption>The Stats tab is for the owner only.</figcaption></figure></div>
 </section>
 
+<section id="archives" class="cat" style="--h: 100">
+<h2>Part 2: A mod with archives</h2>
+<p>The walkthrough above is a mod with no archives. On 2026-12-01 we also uploaded
+<a href="https://creations.bethesda.net/en/starfield/details/bf6d746b-3e5a-43e4-806f-b47504abe2b5/Clean_Hit" target="_blank" rel="noopener">Clean Hit</a>
+1.2.1 to Creations for PC, Xbox and PlayStation, and published it the same day. Clean Hit is a master plugin built with
+Mutagen, and it has one archive. This part covers only what differed from the first upload.</p>
+<ul>
+<li><strong>Put the archives in Data first.</strong> We placed <code>CleanHit - Main.ba2</code>, a copy named
+<code>CleanHit - Main_xbox.ba2</code> and a copy named <code>CleanHit - Main_ps.ba2</code> beside the plugin, in the
+Creation Kit's Data folder. The names follow the pattern <code>&lt;Mod&gt; - Main.ba2</code>, with
+<code>_xbox</code> or <code>_ps</code> added for the consoles. Our three archives were identical files.</li>
+<li><strong>Each platform panel listed its own archive.</strong> The Select Data To Upload window showed
+<code>CleanHit - Main.ba2</code> under PC, the <code>_xbox</code> archive under XBox and the <code>_ps</code> archive
+under PlayStation. <strong>Include Archives</strong> was ticked in all three panels.</li>
+<li><strong>There were no "no archives" warnings.</strong> None of the three warnings that step 4 above describes
+appeared.</li>
+<li><strong>The packages were larger.</strong> The Manage page's Versions section listed three packages, 34.53 KB for
+PC and 31.49 KB each for Xbox and PlayStation.</li>
+</ul>
+<figure class="shot"><a href="img/ck-select-data-archives.webp" target="_blank" rel="noopener"><img src="img/ck-select-data-archives.webp" width="1075" height="708" alt="The Select Data To Upload window with PC, XBox and PlayStation ticked, each with CleanHit.esm, its own Main archive and Include Archives ticked."></a><figcaption>Each platform panel lists its own archive, and Include Archives is ticked.</figcaption></figure>
+<figure class="shot"><a href="img/web-versions-archives.webp" target="_blank" rel="noopener"><img src="img/web-versions-archives.webp" width="1600" height="1473" alt="The Versions section with version name 1.2.1, the notes 1.2.1 Initial release and three packages of 34.53 KB, 31.49 KB and 31.49 KB."></a><figcaption>The Versions section shows one package for each platform.</figcaption></figure>
+<p>After we published, the Creation Kit's Creations Admin list showed Clean Hit as PUBLISHED for PlayStation, PC and
+Xbox. Its <strong>Last Modified</strong> time still said 10:08 AM on 2026-12-01, the time of the upload. Our later edits
+on the website's Manage page, which were the header swap, the categories and the description, did not change it. In
+this picture the Clean Hit row is selected, so its PUBLISHED cell shows the blue selection color instead of green.</p>
+<figure class="shot"><a href="img/ck-admin-published-archives.webp" target="_blank" rel="noopener"><img src="img/ck-admin-published-archives.webp" width="1600" height="147" alt="The Creations Admin list with Clean Hit and Inventory Rotation Fix, both PUBLISHED for PlayStation, PC and Xbox, and Clean Hit&#x27;s Last Modified at 10:08 AM."></a><figcaption>The Creations Admin list after publishing. The selected row hides the green of its PUBLISHED cell.</figcaption></figure>
+</section>
+
+<section id="lessons" class="cat" style="--h: 340">
+<h2>Part 2: What else we learned</h2>
+<p>These notes come from the same upload. The first two are worth knowing before you start.</p>
+<h3>Paste the description with Windows line endings</h3>
+<p>The Creation Kit's description box drops the line breaks from text whose lines end with a line feed alone (the
+Unix style). Windows text ends each line with a carriage return and a line feed, called CRLF. When we pasted the
+description with CRLF line endings, the paragraphs and lists arrived as written, and the
+<strong>Characters remaining</strong> counter showed 2,695 left. The title counter showed 246 left after the nine
+characters of "Clean Hit", which fits a title limit of 255.</p>
+<figure class="shot"><a href="img/ck-create-description-crlf.webp" target="_blank" rel="noopener"><img src="img/ck-create-description-crlf.webp" width="822" height="797" alt="The Creating new content window with the Clean Hit title and a description whose paragraphs and blank lines are intact, with a Characters remaining counter above each box."></a><figcaption>With CRLF line endings, the description keeps its paragraphs.</figcaption></figure>
+<h3>The header is shown cropped</h3>
+<p>The live page shows only the middle of the header. In a browser window 1920 pixels wide, about x 800 to 2850 and
+y 95 to 560 of a 3640x900 header stay visible above the title bar. In a window 3840 pixels wide, about x 350 to 3300
+and y 70 to 650 stay visible. To be safe, keep the title and the subject of the picture inside about x 1150 to 2650
+and y 110 to 540.</p>
+<p>Our first header put the title too far to one side, and the live page showed only "AN HIT". We made a new header
+with the title in the middle, and the whole title showed. These two pictures are the same page in a window 1920 pixels
+wide, before and after the change.</p>
+<div class="pair"><figure class="shot"><a href="img/web-live-header-cropped.webp" target="_blank" rel="noopener"><img src="img/web-live-header-cropped.webp" width="1600" height="702" alt="The top of the live Clean Hit page with the header showing only the letters AN HIT."></a><figcaption>Before, the page showed only part of the title.</figcaption></figure><figure class="shot"><a href="img/web-live-header-fixed.webp" target="_blank" rel="noopener"><img src="img/web-live-header-fixed.webp" width="1600" height="702" alt="The top of the live Clean Hit page with the header showing the whole title, CLEAN HIT."></a><figcaption>After re-centering the header, the whole title shows.</figcaption></figure></div>
+<h3>Two smaller notes</h3>
+<ul>
+<li>The page of an <strong>unpublished</strong> Creation shows only when you are logged in to the Bethesda.net account
+that owns it. Check the page while you are logged in, and remember that other people cannot see it until you
+publish.</li>
+<li>Creation pages have <strong>no comment section</strong>. Say in the description where players can get help,
+such as your Nexus Mods page or a GitHub issues page. Our description has a "Getting Help" section for this.</li>
+</ul>
+</section>
+
 <section id="surprises" class="cat" style="--h: 310">
 <h2>What surprised us</h2>
 <div class="frame"><table>
@@ -401,7 +461,7 @@ plugin, archives and zip.</li>
 
 <footer>
   <p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p>
-  <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media. The screenshots show Bethesda's Creation Kit and website as they looked on 2026-11-30.</p>
+  <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media. The screenshots show Bethesda's Creation Kit and website as they looked on 2026-11-30 and 2026-12-01.</p>
   <p>The source is at <a href="https://github.com/taosecurity/starfield-creations-upload" target="_blank" rel="noopener">github.com/taosecurity/starfield-creations-upload</a>.</p>
 </footer>
 </main>
