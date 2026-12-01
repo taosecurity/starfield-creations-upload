@@ -138,17 +138,18 @@ figure.flowfig { margin: 14px 0; }
   <li><a class="sec edge" style="--h: 175" href="#media">10. Images</a></li>
   <li><a class="sec edge" style="--h: 200" href="#publish">11. Publish</a></li>
   <li><a class="sec edge" style="--h: 175" href="#after">12. After publishing</a></li>
+  <li><a class="sec edge" style="--h: 310" href="#surprises">What surprised us in Part 1</a></li>
   <li class="grp">Part 2: a mod with archives</li>
-  <li><a class="sec edge" style="--h: 100" href="#archives">Part 2: A mod with archives</a></li>
-  <li><a class="sec edge" style="--h: 340" href="#lessons">Part 2: What else we learned</a></li>
-  <li><a class="sec edge" style="--h: 310" href="#surprises">What surprised us</a></li>
+  <li><a class="sec edge" style="--h: 100" href="#archives">A mod with archives</a></li>
+  <li><a class="sec edge" style="--h: 340" href="#lessons">What else we learned</a></li>
+  <li class="grp">More</li>
   <li><a class="sec edge" style="--h: 120" href="#reading">Further reading</a></li>
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Creation Kit 1.16.244.0 &middot; uploaded 2026-11-30 &middot; built 2026-12-01</p>
+  <p class="eyebrow">Creation Kit 1.16.244.0 &middot; uploaded 2026-11-30 and 2026-12-01 &middot; built 2026-12-01</p>
   <h1>Uploading a Mod to Starfield Creations: A Worked Example</h1>
-  <p class="lede">This page follows one real upload from start to finish. It shows how a finished plugin built outside the Creation Kit went to Bethesda Creations for PC, Xbox and PlayStation, with every screen we met and the things that surprised us.</p>
+  <p class="lede">This page follows one real upload from start to finish. It shows how a finished plugin built outside the Creation Kit went to Bethesda Creations for PC, Xbox and PlayStation, with every screen we met and the things that surprised us. Part 2 adds a shorter second example, a mod that has archives.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
   <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/">Richard Presents Development Hub</a>.</p>
 </header>
@@ -174,6 +175,7 @@ Publish button are all on the Creation's web page.</li>
 <li>The web page asks for a <strong>900x506</strong> preview, a header of up to <strong>3640x900</strong> and
 gallery images of up to <strong>3840x2160</strong>.</li>
 <li>Publishing took effect at once. The Creations list in the Creation Kit showed PUBLISHED with no review step.</li>
+<li>Part 2 below repeats the upload for a mod that has archives, Clean Hit 1.2.1. Its archives show up in the platform panels, and it gets no "no archives" warnings.</li>
 </ul>
 <figure class="flowfig"><ol class="flow" aria-label="The upload in nine steps"><li><b>1. Build</b><span>You finish the plugin as an ESM and check it.</span></li><li><b>2. Load</b><span>You set it as the active file in the Creation Kit.</span></li><li><b>3. Log in</b><span>You sign in to Bethesda.net from the File menu.</span></li><li><b>4. Upload</b><span>The Creation Kit asks you to pick the ESM.</span></li><li><b>5. Platforms</b><span>You tick PC, Xbox and PlayStation.</span></li><li><b>6. Create</b><span>You give the title, description and categories.</span></li><li><b>7. Content ID</b><span>The upload ends with an unpublished Creation.</span></li><li><b>8. Manage</b><span>On the website you add images, the tagline and the version.</span></li><li><b>9. Publish</b><span>One click makes it live on every platform.</span></li></ol><figcaption>The upload takes nine steps. Step 1 happens before you open the Creation Kit, steps 2 to 7 happen in the Creation Kit, and steps 8 and 9 happen on the Creation's page on Bethesda.net. The numbered sections below show the screens of each step in more detail.</figcaption></figure>
 </section>
@@ -359,6 +361,33 @@ removes, and downloads by day, for any platform.</p>
 <div class="pair"><figure class="shot"><a href="img/web-details.webp" target="_blank" rel="noopener"><img src="img/web-details.webp" width="1600" height="689" alt="The Details tab with a column each for Computer, Xbox and PlayStation."></a><figcaption>The Details tab lists each platform.</figcaption></figure><figure class="shot"><a href="img/web-stats.webp" target="_blank" rel="noopener"><img src="img/web-stats.webp" width="1600" height="677" alt="The owner-only Stats tab with a daily chart and its filters."></a><figcaption>The Stats tab is for the owner only.</figcaption></figure></div>
 </section>
 
+<section id="surprises" class="cat" style="--h: 310">
+<h2>What surprised us in Part 1</h2>
+<div class="frame"><table>
+<thead><tr><th>What we expected</th><th>What happened</th></tr></thead>
+<tbody>
+<tr><td>Setting the ESM as the active file would let us upload it directly.</td><td>The Creation Kit said there was
+no active plugin and offered the Pick ESM box, which worked.</td></tr>
+<tr><td>We would choose Small for Set Master Size.</td><td>Set Master Size was grayed out. The ESM was already a
+small master, which is probably why.</td></tr>
+<tr><td>The Creation Kit might save the plugin again before packaging it.</td><td>The plugin in our Data folder was
+unchanged after the upload. Its hash matched.</td></tr>
+<tr><td>The Object Window would find our game setting.</td><td>Game settings are only in the Game Settings window,
+under the Gameplay menu.</td></tr>
+<tr><td>A square 260x260 box art and 1315x740 screenshots, as we had read elsewhere.</td><td>The Media section asks
+for a 900x506 preview, a header of up to 3640x900 and gallery images of up to 3840x2160.</td></tr>
+<tr><td>The header thumbnail in the Manage tab shows what visitors see.</td><td>It shows only the middle. The live
+page shows more, and how much depends on the window width.</td></tr>
+<tr><td>The version would take its number from somewhere in the upload.</td><td>It was named 1.00 until we changed
+it to 1.1.0.</td></tr>
+<tr><td>Publishing would start a review.</td><td>It went live at once, and the Review Status column stayed
+empty.</td></tr>
+<tr><td>Our Nexus Mods text would work as the description.</td><td>We removed the lines about installing a zip with a
+mod manager and about the LICENSE file in the zip, because a Creation ships only the plugin. We also marked the
+console and INI tips as PC only.</td></tr>
+</tbody></table></div>
+</section>
+
 <section id="archives" class="cat" style="--h: 100">
 <h2>Part 2: A mod with archives</h2>
 <p>The walkthrough above is a mod with no archives. On 2026-12-01 we also uploaded
@@ -375,15 +404,19 @@ Creation Kit's Data folder. The names follow the pattern <code>&lt;Mod&gt; - Mai
 under PlayStation. <strong>Include Archives</strong> was ticked in all three panels.</li>
 <li><strong>There were no "no archives" warnings.</strong> None of the three warnings that step 4 above describes
 appeared.</li>
-<li><strong>The packages were larger.</strong> The Manage page's Versions section listed three packages, 34.53 KB for
-PC and 31.49 KB each for Xbox and PlayStation.</li>
+<li><strong>The packages differ in size.</strong> The Manage page's Versions section listed three packages, 34.53 KB for
+PC and 31.49 KB each for Xbox and PlayStation. Bethesda reports a larger PC package even though the three archives are the same file. This page does not know what Bethesda adds to the PC package.</li>
 </ul>
 <figure class="shot"><a href="img/ck-select-data-archives.webp" target="_blank" rel="noopener"><img src="img/ck-select-data-archives.webp" width="1075" height="708" alt="The Select Data To Upload window with PC, XBox and PlayStation ticked, each with CleanHit.esm, its own Main archive and Include Archives ticked."></a><figcaption>Each platform panel lists its own archive, and Include Archives is ticked.</figcaption></figure>
 <figure class="shot"><a href="img/web-versions-archives.webp" target="_blank" rel="noopener"><img src="img/web-versions-archives.webp" width="1600" height="1473" alt="The Versions section with version name 1.2.1, the notes 1.2.1 Initial release and three packages of 34.53 KB, 31.49 KB and 31.49 KB."></a><figcaption>The Versions section shows one package for each platform.</figcaption></figure>
-<p>After we published, the Creation Kit's Creations Admin list showed Clean Hit as PUBLISHED for PlayStation, PC and
-Xbox. Its <strong>Last Modified</strong> time still said 10:08 AM on 2026-12-01, the time of the upload. Our later edits
-on the website's Manage page, which were the header swap, the categories and the description, did not change it. In
-this picture the Clean Hit row is selected, so its PUBLISHED cell shows the blue selection color instead of green.</p>
+<p>After we published, the Creation Kit's Creations Admin list showed three things.</p>
+<ul>
+<li>Clean Hit was <strong>PUBLISHED</strong> for PlayStation, PC and Xbox.</li>
+<li>Its <strong>Last Modified</strong> time stayed at 10:08 AM on 2026-12-01, the time of the upload. Our later edits
+on the website's Manage page, which were the header swap, the categories and the description, did not change it.</li>
+<li>The Clean Hit row is selected in the picture, so its PUBLISHED cell shows the blue selection color instead of
+green.</li>
+</ul>
 <figure class="shot"><a href="img/ck-admin-published-archives.webp" target="_blank" rel="noopener"><img src="img/ck-admin-published-archives.webp" width="1600" height="147" alt="The Creations Admin list with Clean Hit and Inventory Rotation Fix, both PUBLISHED for PlayStation, PC and Xbox, and Clean Hit&#x27;s Last Modified at 10:08 AM."></a><figcaption>The Creations Admin list after publishing. The selected row hides the green of its PUBLISHED cell.</figcaption></figure>
 </section>
 
@@ -414,33 +447,6 @@ publish.</li>
 <li>Creation pages have <strong>no comment section</strong>. Say in the description where players can get help,
 such as your Nexus Mods page or a GitHub issues page. Our description has a "Getting Help" section for this.</li>
 </ul>
-</section>
-
-<section id="surprises" class="cat" style="--h: 310">
-<h2>What surprised us</h2>
-<div class="frame"><table>
-<thead><tr><th>What we expected</th><th>What happened</th></tr></thead>
-<tbody>
-<tr><td>Setting the ESM as the active file would let us upload it directly.</td><td>The Creation Kit said there was
-no active plugin and offered the Pick ESM box, which worked.</td></tr>
-<tr><td>We would choose Small for Set Master Size.</td><td>Set Master Size was grayed out. The ESM was already a
-small master, which is probably why.</td></tr>
-<tr><td>The Creation Kit might save the plugin again before packaging it.</td><td>The plugin in our Data folder was
-unchanged after the upload. Its hash matched.</td></tr>
-<tr><td>The Object Window would find our game setting.</td><td>Game settings are only in the Game Settings window,
-under the Gameplay menu.</td></tr>
-<tr><td>A square 260x260 box art and 1315x740 screenshots, as we had read elsewhere.</td><td>The Media section asks
-for a 900x506 preview, a header of up to 3640x900 and gallery images of up to 3840x2160.</td></tr>
-<tr><td>The header thumbnail in the Manage tab shows what visitors see.</td><td>It shows only the middle. The live
-page shows more, and how much depends on the window width.</td></tr>
-<tr><td>The version would take its number from somewhere in the upload.</td><td>It was named 1.00 until we changed
-it to 1.1.0.</td></tr>
-<tr><td>Publishing would start a review.</td><td>It went live at once, and the Review Status column stayed
-empty.</td></tr>
-<tr><td>Our Nexus Mods text would work as the description.</td><td>We removed the lines about installing a zip with a
-mod manager and about the LICENSE file in the zip, because a Creation ships only the plugin. We also marked the
-console and INI tips as PC only.</td></tr>
-</tbody></table></div>
 </section>
 
 <section id="reading" class="cat" style="--h: 120">
