@@ -74,6 +74,10 @@ section.cat pre code { background: none; }
 
 
 section.news { --h: 25; }
+section.mods { --h: 350; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) section.mods {
+  --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; } }
+:root[data-theme="dark"] section.mods { --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; }
 
 
 footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
@@ -155,9 +159,16 @@ figure.flowfig { margin: 14px 0; }
   <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/">Richard Presents Development Hub</a>.</p>
 </header>
 
+<section id="richards-mods" class="cat mods" style="--h: 350">
+  <h2>Richard is modding</h2>
+  <ul>
+    <li>Try Richard's mods at <a href="https://creations.bethesda.net/en/starfield/all?author_displayname=taosecurity">Creations</a> and <a href="https://www.nexusmods.com/profile/taosecurity/mods">Nexus Mods</a>.</li>
+    <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/">Help Richard Help You</a>.</li>
+  </ul>
+</section>
 <section id="news" class="cat news" style="--h: 25">
 <h2>What's new</h2>
-<ul><li><strong>2026-12-01.</strong> Part 2 adds a second example, Clean Hit 1.2.1, a mod with archives. It covers the archive file names, Windows line endings for the description, and how the live page crops the header.</li><li><strong>2026-11-30.</strong> This is the first version. It walks through the upload of Inventory Rotation Fix 1.1.0 to Creations for PC, Xbox and PlayStation, step by step, with the screens we saw.</li></ul>
+<ul><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard's mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-12-01.</strong> Part 2 adds a second example, Clean Hit 1.2.1, a mod with archives. It covers the archive file names, Windows line endings for the description, and how the live page crops the header.</li><li><strong>2026-11-30.</strong> This is the first version. It walks through the upload of Inventory Rotation Fix 1.1.0 to Creations for PC, Xbox and PlayStation, step by step, with the screens we saw.</li></ul>
 </section>
 
 <section id="glance" class="cat" style="--h: 215">
