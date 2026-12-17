@@ -2,177 +2,66 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Uploading a Mod to Starfield Creations: A Worked Example</title>
 <meta name="description" content="A step-by-step record of uploading a finished Starfield plugin to Bethesda Creations for PC, Xbox and PlayStation, with every screen from the Creation Kit and Bethesda.net.">
-<style>
-:root {
-  --bg: #f5f6f8; --surface: #ffffff; --panel2: #edf0f5; --fg: #1b2130; --muted: #5b6476; --line: #dce0e8; --accent: #2f56c9;
-  --side: #141925; --side-text: #c9cfdb; --side-muted: #7f889b; --side-hover: #232a3a;
-  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, Consolas, monospace;
-  --tint-s: 70%; --tint-l: 95%; --tint-bd-s: 45%; --tint-bd-l: 85%; --tint-th-s: 55%; --tint-th-l: 90%;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
-  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
-  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark } }
-:root[data-theme="dark"] {
-  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
-  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
-  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark }
-
-
-* { box-sizing: border-box; }
-html { background: var(--bg); }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body); }
-a { color: var(--accent); }
-[hidden] { display: none !important; }
-h1, h2, h3 { line-height: 1.2; text-wrap: balance; margin: 0; }
-h1 { font-size: 26px; font-weight: 650; }
-h2 { font-size: 21px; font-weight: 650; line-height: 1.3; }
-p { margin: 0; }
-li::marker { color: var(--muted); }
-
-
-.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; align-items: start; }
-.toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--side); color: var(--side-text);
-  padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 12px; }
-.toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; }
-.toc li.gap { margin-top: 10px; }
-.toc li.grp { margin: 14px 0 4px 10px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
-  color: var(--side-muted); line-height: 1.3; }
-.toc a { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 4px; color: var(--side-text);
-  text-decoration: none; font-size: 14px; line-height: 1.3; }
-.toc a.sub { padding-left: 20px; }
-.toc a span { color: var(--side-muted); font: 12px var(--mono); }
-.toc a:hover, .toc a:focus-visible { background: var(--side-hover); color: #fff; }
-.toc a.active { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
-.toc a.active:hover { background: rgba(255,255,255,.18); }
-.toc a.edge { box-shadow: inset 4px 0 0 hsl(var(--h) 30% 32%); }
-.toc a:focus-visible { outline: 2px solid #8ea6ff; outline-offset: 1px; }
-main { max-width: 100rem; display: grid; gap: 28px; min-width: 0;
-  padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-header, section { display: grid; gap: 12px; min-width: 0; scroll-margin-top: 16px; }
-
-
-header p { color: var(--muted); }
-.eyebrow { font: 12.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .02em; }
-.lede { font-size: 16px; }
-.byline { font-size: 14px; }
-
-
-section.cat { background: hsl(var(--h) var(--tint-s) var(--tint-l)); border: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l));
-  border-radius: 14px; padding: 16px 18px 18px; }
-section.cat > h2 { font-size: 21px; padding-bottom: 6px; border-bottom: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
-section.cat ul { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; }
-section.cat th, section.cat td { border-bottom-color: hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
-section.cat thead th { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
-section.cat code, section.cat pre { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
-section.cat pre code { background: none; }
-.card { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid hsl(var(--h) 60% 62%);
-  border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
-
-
-section.news { --h: 25; }
-section.mods { --h: 350; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) section.mods {
-  --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; } }
-:root[data-theme="dark"] section.mods { --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; }
-
-
-footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
-
-
-@media (max-width: 860px) {
-  .layout { display: block; }
-  .toc { position: static; height: auto; padding: 14px 16px; }
-  .toc ul { display: flex; flex-wrap: wrap; gap: 4px; }
-  .toc li.gap { margin-top: 0; }
-  .toc li.grp { flex-basis: 100%; margin: 6px 0 0 2px; }
-  .toc a.sub { padding-left: 10px; }
-  h1 { font-size: 28px; }
-  section.cat { padding: 14px 12px 16px; }
-}
-
-
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-
-
-code { font: 13px var(--mono); background: var(--panel2); padding: 1px 4px; border-radius: 4px; }
-.frame { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); margin: 12px 0; }
-table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
-th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
-th { font-weight: 600; font-size: 13px; background: var(--panel2); }
-tr:last-child td { border-bottom: 0; }
-figure.shot { margin: 14px 0; }
-figure.shot img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
-figure.shot figcaption, figure.flowfig figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
-.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start; }
-.pair figure.shot { margin: 14px 0 0; }
-ol.flow { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 22px 26px; counter-reset: none; }
-ol.flow li { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.45; }
-ol.flow li b { display: block; font-size: 14px; margin-bottom: 4px; }
-ol.flow li span { color: var(--muted); }
-ol.flow li:not(:last-child)::after { content: "\2192"; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 16px; }
-figure.flowfig { margin: 14px 0; }
-@media (max-width: 860px) { ol.flow { grid-template-columns: 1fr; gap: 22px; }
-  ol.flow li:not(:last-child)::after { content: "\2193"; right: auto; left: 50%; top: auto; bottom: -21px; transform: translateX(-50%); } }
-
-</style>
+<link rel="canonical" href="https://taosecurity.github.io/starfield-creations-upload/index.html">
+<link rel="stylesheet" href="assets/house.839a8aa387.css">
+<link rel="stylesheet" href="assets/kit.bca1a2c808.css">
+<link rel="stylesheet" href="assets/creations.0f9ff21e3b.css">
 </head>
 <body>
 <div class="layout">
-<nav class="toc" aria-label="Sections" data-spy="a.sec"><ul>
-  <li><a class="sec" href="#top">Top</a></li>
-  <li class="gap"><a class="sec edge" style="--h: 25" href="#news">What's new</a></li>
-  <li><a class="sec edge" style="--h: 215" href="#glance">At a glance</a></li>
-  <li><a class="sec edge" style="--h: 150" href="#before">Before you upload</a></li>
-  <li class="grp">In the Creation Kit</li>
-  <li><a class="sec edge" style="--h: 265" href="#load">1. Load the plugin</a></li>
-  <li><a class="sec edge" style="--h: 240" href="#check">Optional: check the record</a></li>
-  <li><a class="sec edge" style="--h: 265" href="#login">2. Log in to Bethesda.net</a></li>
-  <li><a class="sec edge" style="--h: 240" href="#upload">3. Upload and pick the ESM</a></li>
-  <li><a class="sec edge" style="--h: 265" href="#platforms">4. Choose the platforms</a></li>
-  <li><a class="sec edge" style="--h: 240" href="#create">5. Create the Creation</a></li>
-  <li><a class="sec edge" style="--h: 265" href="#sent">6. Upload and Content ID</a></li>
-  <li class="grp">On Bethesda.net</li>
-  <li><a class="sec edge" style="--h: 200" href="#page">7. The unpublished page</a></li>
-  <li><a class="sec edge" style="--h: 175" href="#manage">8. The Manage tab</a></li>
-  <li><a class="sec edge" style="--h: 200" href="#version">9. Version name and notes</a></li>
-  <li><a class="sec edge" style="--h: 175" href="#media">10. Images</a></li>
-  <li><a class="sec edge" style="--h: 200" href="#publish">11. Publish</a></li>
-  <li><a class="sec edge" style="--h: 175" href="#after">12. After publishing</a></li>
-  <li class="grp">Part 1 summary</li>
-  <li><a class="sec edge" style="--h: 310" href="#surprises">What surprised us in Part 1</a></li>
-  <li class="grp">Part 2: a mod with archives</li>
-  <li><a class="sec edge" style="--h: 100" href="#archives">A mod with archives</a></li>
-  <li><a class="sec edge" style="--h: 340" href="#lessons">What else we learned</a></li>
-  <li class="grp">More</li>
-  <li><a class="sec edge" style="--h: 120" href="#reading">Further reading</a></li>
+<nav class="toc" aria-label="Pages and sections" data-spy="a.sec"><ul>
+<li><a class="sec" href="#top">Top</a></li>
+<li class="gap"><a class="sec edge h25" href="#whats-new">What&#x27;s new</a></li>
+<li><a class="sec edge h215" href="#glance">At a glance</a></li>
+<li><a class="sec edge h150" href="#before">Before you upload</a></li>
+<li class="grp">In the Creation Kit</li>
+<li><a class="sec edge h265" href="#load">1. Load the plugin</a></li>
+<li><a class="sec edge h240" href="#check">Optional: check the record</a></li>
+<li><a class="sec edge h265" href="#login">2. Log in to Bethesda.net</a></li>
+<li><a class="sec edge h240" href="#upload">3. Upload and pick the ESM</a></li>
+<li><a class="sec edge h265" href="#platforms">4. Choose the platforms</a></li>
+<li><a class="sec edge h240" href="#create">5. Create the Creation</a></li>
+<li><a class="sec edge h265" href="#sent">6. Upload and Content ID</a></li>
+<li class="grp">On Bethesda.net</li>
+<li><a class="sec edge h200" href="#page">7. The unpublished page</a></li>
+<li><a class="sec edge h175" href="#manage">8. The Manage tab</a></li>
+<li><a class="sec edge h200" href="#version">9. Version name and notes</a></li>
+<li><a class="sec edge h175" href="#media">10. Images</a></li>
+<li><a class="sec edge h200" href="#publish">11. Publish</a></li>
+<li><a class="sec edge h175" href="#after">12. After publishing</a></li>
+<li class="grp">Part 1 summary</li>
+<li><a class="sec edge h310" href="#surprises">What surprised us in Part 1</a></li>
+<li class="grp">Part 2: a mod with archives</li>
+<li><a class="sec edge h100" href="#archives">A mod with archives</a></li>
+<li><a class="sec edge h340" href="#lessons">What else we learned</a></li>
+<li class="grp">More</li>
+<li><a class="sec edge h120" href="#reading">Further reading</a></li>
+<li><a class="sec edge h25" href="#credits">Credits and license</a></li>
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Starfield 1.16.244.0 &middot; Creation Kit 1.16.244.0 &middot; uploaded 2026-11-30 and 2026-12-01 &middot; built 2026-12-04</p>
-  <h1>Uploading a Mod to Starfield Creations: A Worked Example</h1>
+  <p class="eyebrow">Starfield 1.16.244.0 &middot; Creation Kit 1.16.244.0 &middot; uploaded 2026-11-30 and 2026-12-01 &middot; built 2026-12-17</p>
+  <div class="titlebar"><h1>Uploading a Mod to Starfield Creations: A Worked Example</h1></div>
   <p class="lede">This page follows one real upload from start to finish. It shows how a finished plugin built outside the Creation Kit went to Bethesda Creations for PC, Xbox and PlayStation, with every screen we met and the things that surprised us. Part 2 adds a shorter second example, a mod that has archives.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
   <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>.</p>
+  
 </header>
 
-<section id="richards-mods" class="cat mods" style="--h: 350">
+<section id="richards-mods" class="cat mods h350">
   <h2>Richard is modding</h2>
   <ul>
     <li>Try Richard's mods at <a href="https://creations.bethesda.net/en/starfield/all?author_displayname=taosecurity" target="_blank" rel="noopener">Creations</a> and <a href="https://www.nexusmods.com/profile/taosecurity/mods" target="_blank" rel="noopener">Nexus Mods</a>.</li>
     <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
   </ul>
 </section>
-<section id="news" class="cat news" style="--h: 25">
-<h2>What's new</h2>
-<ul><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard's mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-12-01.</strong> Part 2 adds a second example, Clean Hit 1.2.1, a mod with archives. It covers the archive file names, Windows line endings for the description, and how the live page crops the header.</li><li><strong>2026-11-30.</strong> This is the first version. It walks through the upload of Inventory Rotation Fix 1.1.0 to Creations for PC, Xbox and PlayStation, step by step, with the screens we saw.</li></ul>
-</section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-12-01.</strong> Part 2 adds a second example, Clean Hit 1.2.1, a mod with archives. It covers the archive file names, Windows line endings for the description, and how the live page crops the header.</li><li><strong>2026-11-30.</strong> This is the first version. It walks through the upload of Inventory Rotation Fix 1.1.0 to Creations for PC, Xbox and PlayStation, step by step, with the screens we saw.</li></ul></section>
 
-<section id="glance" class="cat" style="--h: 215">
-<h2>At a glance</h2>
+<div class="lead"><section class="cat h215" id="glance"><h2>At a glance</h2>
 <p>On 2026-11-30 we uploaded our mod Inventory Rotation Fix 1.1.0 to Bethesda Creations for PC, Xbox and
 PlayStation, and published it the same afternoon. The mod is one small plugin with no scripts and no archives, and
 it was built with a program, not saved from the Creation Kit. This page shows each screen we met, in order, and
@@ -191,9 +80,7 @@ gallery images of up to <strong>3840x2160</strong>.</li>
 </ul>
 <figure class="flowfig"><ol class="flow" aria-label="The upload in nine steps"><li><b>1. Build</b><span>You finish the plugin as an ESM and check it.</span></li><li><b>2. Load</b><span>You set it as the active file in the Creation Kit.</span></li><li><b>3. Log in</b><span>You sign in to Bethesda.net from the File menu.</span></li><li><b>4. Upload</b><span>The Creation Kit asks you to pick the ESM.</span></li><li><b>5. Platforms</b><span>You tick PC, Xbox and PlayStation.</span></li><li><b>6. Create</b><span>You give the title, description and categories.</span></li><li><b>7. Content ID</b><span>The upload ends with an unpublished Creation.</span></li><li><b>8. Manage</b><span>On the website you add images, the tagline and the version.</span></li><li><b>9. Publish</b><span>One click makes it live on every platform.</span></li></ol><figcaption>The upload takes nine steps. Step 1 happens before you open the Creation Kit, steps 2 to 7 happen in the Creation Kit, and steps 8 and 9 happen on the Creation's page on Bethesda.net. The numbered sections below show the screens of each step in more detail.</figcaption></figure>
 </section>
-
-<section id="before" class="cat" style="--h: 150">
-<h2>Before you upload</h2>
+<section class="cat h150" id="before"><h2>Before you upload</h2>
 <p>We started with a finished plugin, <code>InventoryRotationFix.esm</code>. It holds one record, a game setting,
 and its only master is <code>Starfield.esm</code>. It is flagged as a small master, which the Creation Kit lists as
 "Master File (Light)". It needs no scripts, models, textures or sounds, so there was no archive to build. The same
@@ -208,18 +95,14 @@ had changed the file. It hadn't.</li>
 needed a few changes, which the last section lists.</li>
 </ul>
 </section>
-
-<section id="load" class="cat" style="--h: 265">
-<h2>1. Load the plugin</h2>
+<section class="cat h265" id="load"><h2>1. Load the plugin</h2>
 <p>Open the Creation Kit, choose <strong>File &gt; Data</strong>, tick your plugin, click
 <strong>Set as Active File</strong> and click OK. The Data window shows the plugin's status and its masters. Our
 load order is hidden in these pictures, because only the plugin being uploaded matters here.</p>
 <div class="pair"><figure class="shot"><a href="img/ck-data-select.webp" target="_blank" rel="noopener"><img src="img/ck-data-select.webp" width="1296" height="866" alt="The Creation Kit Data window with InventoryRotationFix.esm ticked and the other plugins hidden."></a><figcaption>The Data window lists the plugin as Master File (Light), with Starfield.esm as its only parent master. The grayed Created By box said Bethesda Game Studios, which made no difference to the upload.</figcaption></figure><figure class="shot"><a href="img/ck-data-active.webp" target="_blank" rel="noopener"><img src="img/ck-data-active.webp" width="1296" height="866" alt="The same Data window with the Set as Active File button selected."></a><figcaption>We clicked Set as Active File, then OK. The Creation Kit still treated the ESM as "no active plugin" when we uploaded, as step 3 shows.</figcaption></figure></div>
 <figure class="shot"><a href="img/ck-loaded.webp" target="_blank" rel="noopener"><img src="img/ck-loaded.webp" width="1330" height="640" alt="The Creation Kit main window after loading, with the Object Window showing all forms."></a><figcaption>Once the load finishes, the Object Window lists every form. The title bar shows the Creation Kit version we used, 1.16.244.0.</figcaption></figure>
 </section>
-
-<section id="check" class="cat" style="--h: 240">
-<h2>Optional: check the record</h2>
+<section class="cat h240" id="check"><h2>Optional: check the record</h2>
 <p>We wanted to see our one record in the Creation Kit before uploading it. The Object Window's text filter found
 nothing, because the Object Window doesn't list game settings at all. Game settings have their own
 <strong>Game Settings</strong> window, which opens from the <strong>Gameplay</strong> menu. Its filter found
@@ -228,17 +111,13 @@ exactly as we built it.</p>
 <div class="pair"><figure class="shot"><a href="img/ck-object-filter.webp" target="_blank" rel="noopener"><img src="img/ck-object-filter.webp" width="1325" height="652" alt="The Object Window with an empty text filter, listing all forms."></a><figcaption>The Object Window lists forms by category.</figcaption></figure><figure class="shot"><a href="img/ck-object-filter-empty.webp" target="_blank" rel="noopener"><img src="img/ck-object-filter-empty.webp" width="1325" height="652" alt="The Object Window with the text filter MinRotate and an empty list."></a><figcaption>Typing MinRotate in its text filter finds nothing, because game settings aren't listed there.</figcaption></figure></div>
 <figure class="shot"><a href="img/ck-game-settings.webp" target="_blank" rel="noopener"><img src="img/ck-game-settings.webp" width="1446" height="933" alt="The Game Settings window with the filter MinRotate, showing fMinRotateRads set to 0.0000."></a><figcaption>The Game Settings window finds the record. It shows fMinRotateRads with the value 0.0000.</figcaption></figure>
 </section>
-
-<section id="login" class="cat" style="--h: 265">
-<h2>2. Log in to Bethesda.net</h2>
+<section class="cat h265" id="login"><h2>2. Log in to Bethesda.net</h2>
 <p>The upload command stays grayed out until you sign in. Choose <strong>File &gt; Login to Bethesda.net</strong>
 and sign in with your Bethesda.net account. The account must be the one you want the Creation listed under, because
 its name appears as the author on the Creation's page.</p>
 <div class="pair"><figure class="shot"><a href="img/ck-file-login.webp" target="_blank" rel="noopener"><img src="img/ck-file-login.webp" width="700" height="530" alt="The Creation Kit File menu with Login to Bethesda.net highlighted and the upload command grayed out."></a><figcaption>Before you sign in, Upload Plugin and Archive to Bethesda.net is grayed out.</figcaption></figure><figure class="shot"><a href="img/ck-login.webp" target="_blank" rel="noopener"><img src="img/ck-login.webp" width="480" height="361" alt="The Bethesda.net Login box with the user name filled in and the password field hidden."></a><figcaption>The login box has a Save check box and a Create Account link. We hid the password field in this picture.</figcaption></figure></div>
 </section>
-
-<section id="upload" class="cat" style="--h: 240">
-<h2>3. Upload and pick the ESM</h2>
+<section class="cat h240" id="upload"><h2>3. Upload and pick the ESM</h2>
 <p>After you sign in, choose <strong>File &gt; Upload Plugin and Archive to Bethesda.net</strong>. The Creation Kit
 uploads the active plugin. Our plugin was already an ESM, and it didn't count as the active plugin here, even though
 we had set it active. Instead the Creation Kit showed a <strong>Pick ESM</strong> box that offers to package and
@@ -246,9 +125,7 @@ upload an existing ESM. Ours was already selected in its
 list, so we clicked OK.</p>
 <div class="pair"><figure class="shot"><a href="img/ck-file-upload.webp" target="_blank" rel="noopener"><img src="img/ck-file-upload.webp" width="700" height="530" alt="The File menu after signing in, with Upload Plugin and Archive to Bethesda.net highlighted."></a><figcaption>After you sign in, the upload command is available and Logout appears.</figcaption></figure><figure class="shot"><a href="img/ck-pick-esm.webp" target="_blank" rel="noopener"><img src="img/ck-pick-esm.webp" width="497" height="190" alt="The Pick ESM box saying No active plugin - pick an ESM to package and upload instead, with InventoryRotationFix.esm selected."></a><figcaption>The Pick ESM box is the route for a plugin built outside the Creation Kit.</figcaption></figure></div>
 </section>
-
-<section id="platforms" class="cat" style="--h: 265">
-<h2>4. Choose the platforms</h2>
+<section class="cat h265" id="platforms"><h2>4. Choose the platforms</h2>
 <p>The <strong>Select Data To Upload</strong> window has one panel per platform. We ticked PC, XBox and
 PlayStation, and each panel already showed our ESM. <strong>Set Master Size</strong> was grayed out in all three,
 probably because a finished ESM already has its size. The Archive(s) box and Generate button were grayed out too, and we left
@@ -258,9 +135,7 @@ probably because a finished ESM already has its size. The Archive(s) box and Gen
 has nothing to archive, so we answered <strong>Yes</strong> to all three.</p>
 <figure class="shot"><a href="img/ck-no-archives.webp" target="_blank" rel="noopener"><img src="img/ck-no-archives.webp" width="607" height="711" alt="Three warnings: You are submitting a Creation for PC, for XBox and for PlayStation that has no archives. Continue?"></a><figcaption>The no-archives warning appears for PC, Xbox and PlayStation in turn.</figcaption></figure>
 </section>
-
-<section id="create" class="cat" style="--h: 240">
-<h2>5. Create the Creation</h2>
+<section class="cat h240" id="create"><h2>5. Create the Creation</h2>
 <p>Next comes the <strong>Bethesda.net Creations Admin</strong> window, which lists your Creations with their
 Content ID, status, platforms and link. Ours was empty, because this was our first Creation, so we clicked
 <strong>Create New Creation</strong>.</p>
@@ -272,9 +147,7 @@ to <strong>UI</strong>, the category closest to the one we used on Nexus Mods. T
 <strong>Create</strong>.</p>
 <div class="pair"><figure class="shot"><a href="img/ck-create-gameplay.webp" target="_blank" rel="noopener"><img src="img/ck-create-gameplay.webp" width="821" height="799" alt="The Creating new content window with the title, the description and the Gameplay category ticked."></a><figcaption>The description box shows a characters-remaining counter.</figcaption></figure><figure class="shot"><a href="img/ck-create-ui.webp" target="_blank" rel="noopener"><img src="img/ck-create-ui.webp" width="822" height="791" alt="The same window scrolled to the end of the category list, with UI ticked."></a><figcaption>We chose UI from the full list, which runs from Apparel to World.</figcaption></figure></div>
 </section>
-
-<section id="sent" class="cat" style="--h: 265">
-<h2>6. Upload and Content ID</h2>
+<section class="cat h265" id="sent"><h2>6. Upload and Content ID</h2>
 <p>A progress window counts up to 100 percent. Ours said "Uploading PC content", but all three platforms arrived, as
 the web page later showed. When it finishes, <strong>Creation Upload Complete</strong> gives the Creation's Content
 ID and a link to its page.</p>
@@ -285,17 +158,13 @@ and its web address. It isn't public until you publish it on the website.</p>
 <p>Afterward we checked the plugin in our Data folder. Its SHA-256 hash and date were unchanged, so the Creation
 Kit had packaged the file as it was, without saving it again.</p>
 </section>
-
-<section id="page" class="cat" style="--h: 200">
-<h2>7. The unpublished page</h2>
+<section class="cat h200" id="page"><h2>7. The unpublished page</h2>
 <p>The link opens the Creation's page on Bethesda.net with an UNPUBLISHED banner, Bethesda's placeholder art and
 our description. The description is plain text, but lines that start with a dash came out as a bulleted list. The
 owner sees two extra tabs, <strong>Manage</strong> and <strong>Stats</strong>, marked with a key.</p>
 <figure class="shot"><a href="img/web-unpublished.webp" target="_blank" rel="noopener"><img src="img/web-unpublished.webp" width="1600" height="693" alt="The Creation&#x27;s page on Bethesda.net with an UNPUBLISHED banner and placeholder art."></a><figcaption>The page right after the upload, before any images were added.</figcaption></figure>
 </section>
-
-<section id="manage" class="cat" style="--h: 175">
-<h2>8. The Manage tab</h2>
+<section class="cat h175" id="manage"><h2>8. The Manage tab</h2>
 <p>The Manage tab is where the rest of the work happens. A bar at the top keeps your changes as a draft and has the
 <strong>Publish</strong> button. Below it are Localization, Basic Info, Platforms, Versions, Media, Dependencies and
 Status.</p>
@@ -310,9 +179,7 @@ characters.</li>
 </ul>
 <div class="pair"><figure class="shot"><a href="img/web-overview.webp" target="_blank" rel="noopener"><img src="img/web-overview.webp" width="1410" height="355" alt="The Overview field with a 180-character tagline, and the start of the full description."></a><figcaption>The Overview is the one-line tagline. Ours used all 180 characters.</figcaption></figure><figure class="shot"><a href="img/web-platforms.webp" target="_blank" rel="noopener"><img src="img/web-platforms.webp" width="1520" height="580" alt="The Platforms section with Computer, PlayStation and Xbox all enabled."></a><figcaption>Each platform the upload included is switched on.</figcaption></figure></div>
 </section>
-
-<section id="version" class="cat" style="--h: 200">
-<h2>9. Version name and notes</h2>
+<section class="cat h200" id="version"><h2>9. Version name and notes</h2>
 <p>The upload created a version named <strong>1.00</strong>. Our mod is version 1.1.0 on Nexus Mods and GitHub, so
 we changed the name to <strong>1.1.0</strong>. The page says the version name can only change when new files are
 uploaded, so set it before you publish. The <strong>version notes</strong> are required and allow 2,000 characters.
@@ -321,9 +188,7 @@ The section also lists the package for each platform. Ours were about 19 KB each
 plugin.</p>
 <figure class="shot"><a href="img/web-versions.webp" target="_blank" rel="noopener"><img src="img/web-versions.webp" width="1600" height="1444" alt="The Versions section with version name 1.1.0, the version notes and three packages for PC, Xbox and PlayStation."></a><figcaption>The version name, the notes and the package for each platform.</figcaption></figure>
 </section>
-
-<section id="media" class="cat" style="--h: 175">
-<h2>10. Images</h2>
+<section class="cat h175" id="media"><h2>10. Images</h2>
 <p>The Media section takes three kinds of image, each a JPEG or PNG of at most 6 MB. Read its own sizes, because
 they differ from the sizes we had seen quoted elsewhere.</p>
 <div class="frame"><table>
@@ -348,18 +213,14 @@ our title. The live page shows much more of it, and how much depends on the widt
 <figure class="shot"><a href="img/web-header-thumb.webp" target="_blank" rel="noopener"><img src="img/web-header-thumb.webp" width="1480" height="570" alt="The Header slot in the Manage tab with the title cut off at the right."></a><figcaption>The Manage tab's thumbnail cuts the header. Judge it on the live page.</figcaption></figure>
 <div class="pair"><figure class="shot"><a href="img/web-live-wide.webp" target="_blank" rel="noopener"><img src="img/web-live-wide.webp" width="1600" height="690" alt="The live page on a wide screen, showing the whole header."></a><figcaption>On a wide screen the whole header shows.</figcaption></figure><figure class="shot"><a href="img/web-live-normal.webp" target="_blank" rel="noopener"><img src="img/web-live-normal.webp" width="1600" height="1028" alt="The live page in a normal window, with the header cropped and enlarged."></a><figcaption>In a normal window the header is cropped and enlarged.</figcaption></figure></div>
 </section>
-
-<section id="publish" class="cat" style="--h: 200">
-<h2>11. Publish</h2>
+<section class="cat h200" id="publish"><h2>11. Publish</h2>
 <p>When the draft is complete, click <strong>Publish</strong>. Ours went live at once. The bar changed to
 <strong>No changes</strong>, the page showed <strong>PUBLISHED</strong>, and the Creations Admin list in the Creation
 Kit changed from UNPUBLISHED to PUBLISHED. Its Review Status column stayed empty, and we saw no review step.</p>
 <figure class="shot"><a href="img/web-no-changes.webp" target="_blank" rel="noopener"><img src="img/web-no-changes.webp" width="1600" height="702" alt="The Manage tab after publishing, with the PUBLISHED badge and a No Changes bar."></a><figcaption>After publishing, the bar says No changes.</figcaption></figure>
 <figure class="shot"><a href="img/ck-admin-published.webp" target="_blank" rel="noopener"><img src="img/ck-admin-published.webp" width="1600" height="137" alt="The Creations Admin list with Inventory Rotation Fix now PUBLISHED."></a><figcaption>The Creation Kit's list shows PUBLISHED, with an empty Review Status.</figcaption></figure>
 </section>
-
-<section id="after" class="cat" style="--h: 175">
-<h2>12. After publishing</h2>
+<section class="cat h175" id="after"><h2>12. After publishing</h2>
 <p>Within 15 minutes of publishing, the Creation was first in the public <strong>All</strong> list on
 Bethesda Creations, sorted by Recently Updated. Its card carried a NEW label, our preview art, the start of the
 Overview tagline and the PC, PlayStation and Xbox icons.</p>
@@ -372,9 +233,7 @@ removes, and downloads by day, for any platform.</p>
 <figure class="shot"><a href="img/web-history.webp" target="_blank" rel="noopener"><img src="img/web-history.webp" width="1600" height="668" alt="The History tab showing version 1.1.0, its release notes and the sizes for PC, Xbox and PlayStation."></a><figcaption>The History tab.</figcaption></figure>
 <div class="pair"><figure class="shot"><a href="img/web-details.webp" target="_blank" rel="noopener"><img src="img/web-details.webp" width="1600" height="689" alt="The Details tab with a column each for Computer, Xbox and PlayStation."></a><figcaption>The Details tab lists each platform.</figcaption></figure><figure class="shot"><a href="img/web-stats.webp" target="_blank" rel="noopener"><img src="img/web-stats.webp" width="1600" height="677" alt="The owner-only Stats tab with a daily chart and its filters."></a><figcaption>The Stats tab is for the owner only.</figcaption></figure></div>
 </section>
-
-<section id="surprises" class="cat" style="--h: 310">
-<h2>What surprised us in Part 1</h2>
+<section class="cat h310" id="surprises"><h2>What surprised us in Part 1</h2>
 <div class="frame"><table>
 <thead><tr><th>What we expected</th><th>What happened</th></tr></thead>
 <tbody>
@@ -399,9 +258,7 @@ mod manager and about the LICENSE file in the zip, because a Creation ships only
 console and INI tips as PC only.</td></tr>
 </tbody></table></div>
 </section>
-
-<section id="archives" class="cat" style="--h: 100">
-<h2>Part 2: A mod with archives</h2>
+<section class="cat h100" id="archives"><h2>Part 2: A mod with archives</h2>
 <p>The walkthrough above is a mod with no archives. On 2026-12-01 we also uploaded
 <a href="https://creations.bethesda.net/en/starfield/details/bf6d746b-3e5a-43e4-806f-b47504abe2b5/Clean_Hit" target="_blank" rel="noopener">Clean Hit</a>
 1.2.1 to Creations for PC, Xbox and PlayStation, and published it the same day. Clean Hit is a master plugin built with
@@ -431,9 +288,7 @@ green.</li>
 </ul>
 <figure class="shot"><a href="img/ck-admin-published-archives.webp" target="_blank" rel="noopener"><img src="img/ck-admin-published-archives.webp" width="1600" height="147" alt="The Creations Admin list with Clean Hit and Inventory Rotation Fix, both PUBLISHED for PlayStation, PC and Xbox, and Clean Hit&#x27;s Last Modified at 10:08 AM."></a><figcaption>The Creations Admin list after publishing. The selected row hides the green of its PUBLISHED cell.</figcaption></figure>
 </section>
-
-<section id="lessons" class="cat" style="--h: 340">
-<h2>Part 2: What else we learned</h2>
+<section class="cat h340" id="lessons"><h2>Part 2: What else we learned</h2>
 <p>These notes come from the same upload. The first two are worth knowing before you start.</p>
 <h3>Paste the description with Windows line endings</h3>
 <p>The Creation Kit's description box drops the line breaks from text whose lines end with a line feed alone (the
@@ -460,9 +315,7 @@ publish.</li>
 such as your Nexus Mods page or a GitHub issues page. Our description has a "Getting Help" section for this.</li>
 </ul>
 </section>
-
-<section id="reading" class="cat" style="--h: 120">
-<h2>Further reading</h2>
+<section class="cat h120" id="reading"><h2>Further reading</h2>
 <ul>
 <li><a href="https://creations.bethesda.net/en/starfield/details/16ec5bb2-fe8e-4e83-8e6d-6000b7ab832c/Inventory_Rotation_Fix" target="_blank" rel="noopener">Inventory Rotation Fix on Bethesda Creations</a>, the Creation this page describes. It is also on
 <a href="https://www.nexusmods.com/starfield/mods/18941" target="_blank" rel="noopener">Nexus Mods</a> and
@@ -476,86 +329,20 @@ the Creations rules, and <a href="https://github.com/taosecurity/sf-mod-build" t
 plugin, archives and zip.</li>
 </ul>
 </section>
+<section class="cat h25" id="credits"><h2>Credits and license</h2>
+<p>The screenshots show Bethesda's Creation Kit and website as they looked on 2026-11-30 and 2026-12-01.</p>
+</section></div>
+
 
 <footer>
   <p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p>
-  <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media. The screenshots show Bethesda's Creation Kit and website as they looked on 2026-11-30 and 2026-12-01.</p>
+  <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.</p>
   <p>The source is at <a href="https://github.com/taosecurity/starfield-creations-upload" target="_blank" rel="noopener">github.com/taosecurity/starfield-creations-upload</a>.</p>
 </footer>
 </main>
 </div>
-<script>
-(function () {
-  'use strict';
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  function start() {
-    var menu = document.querySelector('[data-spy]') || document.querySelector('.toc');
-    if (!menu) return;
-    var sel = menu.getAttribute('data-spy') || 'a[href^="#"]';
-    var line = parseFloat(menu.getAttribute('data-spy-line'));
-    if (!(line >= 0)) line = 100;
-    var found;
-    try { found = [].slice.call(menu.querySelectorAll(sel)); } catch (err) { return; }
-    function byId(raw) {
-      var el = document.getElementById(raw);
-      if (!el) { try { el = document.getElementById(decodeURIComponent(raw)); } catch (err) { el = null; } }
-      return el;
-    }
-    var pairs = [], targets = [];
-    found.forEach(function (a) {
-      var href = a.getAttribute('href') || '';
-      if (href.charAt(0) !== '#' || href.length < 2) return;
-      var t = byId(href.slice(1));
-      if (!t) return;
-      pairs.push({ a: a, t: t });
-      if (targets.indexOf(t) < 0) targets.push(t);
-    });
-    if (!targets.length) return;
-    targets.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });
-    function shown(t) { return t.getClientRects().length > 0; }
-    function hashSection(vis) {
-      var el = location.hash.length > 1 ? byId(location.hash.slice(1)) : null;
-      while (el && vis.indexOf(el) < 0) el = el.parentElement;
-      if (!el) return null;
-      var r = el.getBoundingClientRect();
-      return r.top < window.innerHeight && r.bottom > 0 ? el : null;
-    }
-    var current, queued = false;
-    function update() {
-      queued = false;
-      var vis = targets.filter(shown), cur = null;
-      if (vis.length) {
-        cur = vis[0];
-        for (var i = 0; i < vis.length; i++) { if (vis[i].getBoundingClientRect().top <= line) cur = vis[i]; }
-        var h = document.documentElement.scrollHeight;
-        var bottom = h > window.innerHeight && Math.ceil(window.innerHeight + window.scrollY) >= h - 4;
-        if (bottom) {
-          var jumped = hashSection(vis);
-          cur = jumped && vis.indexOf(jumped) > vis.indexOf(cur) ? jumped : vis[vis.length - 1];
-        }
-      }
-      if (cur === current) return;
-      current = cur;
-      pairs.forEach(function (p) {
-        var on = p.t === cur;
-        p.a.classList.toggle('active', on);
-        if (on) p.a.setAttribute('aria-current', 'location'); else p.a.removeAttribute('aria-current');
-      });
-    }
-    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
-    window.addEventListener('hashchange', queue);
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    window.addEventListener('load', queue);
-    if ('ResizeObserver' in window) new ResizeObserver(queue).observe(document.body);
-    if ('MutationObserver' in window) {
-      var mo = new MutationObserver(queue);
-      targets.forEach(function (t) { mo.observe(t, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); });
-    }
-    window.houseSpy = { refresh: queue };
-    update();
-  }
-})();
-</script>
+<script src="assets/kit.063303c34e.js"></script>
+<script src="assets/spy.bb87367892.js"></script>
+<script src="assets/menu-toggle.2c3394fd64.js"></script>
 </body>
 </html>
